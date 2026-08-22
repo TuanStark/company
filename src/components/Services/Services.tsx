@@ -29,22 +29,20 @@ export const Services: React.FC = () => {
       <div className="stark-container">
         {/* Header */}
         <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
-          <span className="section-tag">07 — DỊCH VỤ</span>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
-              fontWeight: 700,
+              fontWeight: 800,
               letterSpacing: '-0.03em',
               lineHeight: 1.05,
               color: 'var(--color-text-main)',
               textTransform: 'uppercase',
-              marginTop: '0.5rem',
             }}
           >
-            CHÚNG TÔI CÓ THỂ
+            DỊCH VỤ CHUYÊN SÂU
             <br />
-            <span style={{ color: 'var(--color-accent)' }}>GIÚP BẠN NHỮNG GÌ?</span>
+            <span style={{ color: 'var(--color-accent)' }}>& NĂNG LỰC TRIỂN KHAI.</span>
           </h2>
         </div>
 

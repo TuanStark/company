@@ -54,7 +54,6 @@ export const EnterpriseSolutions: React.FC<EnterpriseSolutionsProps> = ({ onOpen
           }}
         >
           <div>
-            <span className="section-tag">02 — GIẢI PHÁP THỰC CHIẾN DOANH NGHIỆP</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',

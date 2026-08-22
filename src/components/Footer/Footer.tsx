@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
                 marginBottom: '0.75rem',
               }}
             >
-              S.T.A.R.K<span style={{ color: '#2457FF' }}>®</span>
+              S.T.A.R.K<span style={{ color: 'var(--color-accent)' }}>®</span>
             </span>
             <p
               style={{
@@ -97,13 +97,13 @@ export const Footer: React.FC = () => {
                     textAlign: 'left',
                     fontFamily: 'var(--font-body)',
                     fontSize: '0.8125rem',
-                    color: '#999999',
+                    color: '#94A3B8',
                     cursor: 'pointer',
                     transition: 'color 0.2s ease',
                     padding: 0,
                   }}
-                  onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = '#2457FF')}
-                  onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#999999')}
+                  onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
+                  onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#94A3B8')}
                 >
                   {link.label}
                 </button>
@@ -117,7 +117,7 @@ export const Footer: React.FC = () => {
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.7rem',
-                color: '#666666',
+                color: '#64748B',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 display: 'block',
@@ -144,12 +144,12 @@ export const Footer: React.FC = () => {
                   style={{
                     fontFamily: 'var(--font-body)',
                     fontSize: '0.8125rem',
-                    color: '#999999',
+                    color: '#94A3B8',
                     textDecoration: 'none',
                     transition: 'color 0.2s ease',
                   }}
-                  onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = '#2457FF')}
-                  onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#999999')}
+                  onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
+                  onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#94A3B8')}
                 >
                   {s.label} ↗
                 </a>

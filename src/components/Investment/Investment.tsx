@@ -128,22 +128,20 @@ export const Investment: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">09 — BẢNG GIÁ // MỨC ĐẦU TƯ</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
-                fontWeight: 700,
+                fontWeight: 800,
                 letterSpacing: '-0.03em',
                 lineHeight: 1.05,
                 color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
-                marginTop: '0.5rem',
               }}
             >
-              BẢNG GIÁ DỊCH VỤ.
+              MỨC ĐẦU TƯ DỊCH VỤ.
               <br />
-              <span style={{ color: 'var(--color-accent)' }}>THEO TỪNG QUY MÔ.</span>
+              <span style={{ color: 'var(--color-accent)' }}>MINH BẠCH & TOÀN DIỆN.</span>
             </h2>
           </div>
 

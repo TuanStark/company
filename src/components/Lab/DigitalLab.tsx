@@ -33,21 +33,20 @@ export const DigitalLab: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">14 — LAB</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.5rem, 5.5vw, 4.8rem)',
                 fontWeight: 800,
                 letterSpacing: '-0.03em',
-                lineHeight: 0.95,
+                lineHeight: 0.98,
                 color: '#111111',
                 textTransform: 'uppercase',
               }}
             >
-              NƠI CHÚNG TÔI THỬ
+              PHÒNG THÍ NGHIỆM
               <br />
-              <span style={{ color: '#2457FF' }}>NHỮNG ĐIỀU MỚI.</span>
+              <span style={{ color: 'var(--color-accent)' }}>R&D & TRẢI NGHIỆM SỐ.</span>
             </h2>
           </div>
 

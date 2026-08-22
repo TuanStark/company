@@ -53,17 +53,15 @@ export const WhyUs: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">06 — SỰ KHÁC BIỆT</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
-                fontWeight: 700,
+                fontWeight: 800,
                 letterSpacing: '-0.03em',
                 lineHeight: 1.05,
                 color: '#F4F3EF',
                 textTransform: 'uppercase',
-                marginTop: '0.5rem',
               }}
             >
               KHÔNG CHỈ ĐẸP.

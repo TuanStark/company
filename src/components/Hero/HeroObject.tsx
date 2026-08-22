@@ -15,6 +15,9 @@ import {
 export const HeroObject: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'preview' | 'code'>('preview');
 
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const isVisibleRef = React.useRef(true);
+
   // Mouse tilt tracking
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -24,18 +27,34 @@ export const HeroObject: React.FC = () => {
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), springConfig);
 
   useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.1 }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isVisibleRef.current) return;
       const { innerWidth, innerHeight } = window;
       mouseX.set((e.clientX / innerWidth) - 0.5);
       mouseY.set((e.clientY / innerHeight) - 0.5);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, [mouseX, mouseY]);
 
   return (
     <div
+      ref={containerRef}
       style={{
         position: 'absolute',
         top: 0,

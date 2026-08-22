@@ -63,21 +63,20 @@ export const TechStack: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">09 — CÔNG NGHỆ THỰC THI // NỀN TẢNG KỸ THUẬT</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2.3rem, 5vw, 4.4rem)',
+                fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
                 fontWeight: 800,
                 letterSpacing: '-0.03em',
-                lineHeight: 1.02,
+                lineHeight: 1.05,
                 color: '#141416',
                 textTransform: 'uppercase',
               }}
             >
-              CÔNG NGHỆ ĐẰNG SAU
+              NỀN TẢNG KỸ THUẬT
               <br />
-              <span style={{ color: '#2457FF' }}>TRẢI NGHIỆM ĐỈNH CAO.</span>
+              <span style={{ color: 'var(--color-accent)' }}>& NĂNG LỰC CÔNG NGHỆ.</span>
             </h2>
           </div>
 

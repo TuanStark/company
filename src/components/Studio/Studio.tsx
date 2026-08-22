@@ -47,17 +47,15 @@ export const Studio: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">12 — STUDIO</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
-                fontWeight: 700,
+                fontWeight: 800,
                 letterSpacing: '-0.03em',
                 lineHeight: 1.05,
                 color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
-                marginTop: '0.5rem',
               }}
             >
               THIẾT KẾ VỚI MỤC ĐÍCH.

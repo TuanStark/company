@@ -54,22 +54,20 @@ export const Process: React.FC = () => {
       <div className="stark-container">
         {/* Header */}
         <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
-          <span className="section-tag">13 — QUY TRÌNH</span>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2rem, 4.2vw, 3.4rem)',
-              fontWeight: 700,
+              fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
+              fontWeight: 800,
               letterSpacing: '-0.03em',
-              lineHeight: 1.08,
+              lineHeight: 1.05,
               color: 'var(--color-text-main)',
               textTransform: 'uppercase',
-              marginTop: '0.5rem',
             }}
           >
-            TỪ Ý TƯỞNG
+            QUY TRÌNH THỰC THI
             <br />
-            <span style={{ color: 'var(--color-accent)' }}>ĐẾN TRẢI NGHIỆM HOÀN CHỈNH.</span>
+            <span style={{ color: 'var(--color-accent)' }}>4 GIAI ĐOẠN MINH BẠCH.</span>
           </h2>
         </div>
 

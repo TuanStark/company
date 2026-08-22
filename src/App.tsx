@@ -61,55 +61,49 @@ export const App: React.FC = () => {
       {/* Navigation */}
       <Navbar onOpenInquiry={() => setIsInquiryOpen(true)} />
 
-      {/* 15-Section Business Flow */}
+      {/* 6-Act Cinematic Business Flow */}
       <main>
-        {/* 01 — HERO */}
-        <Hero
-          onExploreWork={handleExploreWork}
-          onOpenInquiry={() => setIsInquiryOpen(true)}
-        />
+        {/* ACT 1: HOOK & AUTHORITY */}
+        <section id="act-1-hook">
+          <Hero
+            onExploreWork={handleExploreWork}
+            onOpenInquiry={() => setIsInquiryOpen(true)}
+          />
+          <StudioSnapshot />
+        </section>
 
-        {/* 02 — TRUST / GIỚI THIỆU NHANH */}
-        <StudioSnapshot />
+        {/* ACT 2: THE PROOF */}
+        <section id="act-2-proof">
+          <Portfolio onOpenInquiry={() => setIsInquiryOpen(true)} />
+          <CaseStudy />
+        </section>
 
-        {/* 03 — NHU CẦU KHÁCH HÀNG */}
-        <CustomerNeeds />
+        {/* ACT 3: THE OFFER & EDGE */}
+        <section id="act-3-offer">
+          <CustomerNeeds />
+          <Products />
+          <WhyUs />
+        </section>
 
-        {/* 04 — S.T.A.R.K TẠO RA GÌ */}
-        <Products />
+        {/* ACT 4: CAPABILITIES & METHOD */}
+        <section id="act-4-capabilities">
+          <Services />
+          <CapabilitiesSection />
+          <Process />
+        </section>
 
-        {/* 05 — DỰ ÁN TIÊU BIỂU */}
-        <Portfolio onOpenInquiry={() => setIsInquiryOpen(true)} />
+        {/* ACT 5: INVESTMENT & INNOVATION */}
+        <section id="act-5-investment">
+          <Investment />
+          <DigitalLab />
+          <Studio />
+        </section>
 
-        {/* 06 — TẠI SAO S.T.A.R.K */}
-        <WhyUs />
-
-        {/* 07 — DỊCH VỤ */}
-        <Services />
-
-        {/* 08 — NĂNG LỰC */}
-        <CapabilitiesSection />
-
-        {/* 09 — MỨC ĐẦU TƯ */}
-        <Investment />
-
-        {/* 10 — CASE STUDY */}
-        <CaseStudy />
-
-        {/* 11 — FAQ */}
-        <FAQ />
-
-        {/* 12 — STUDIO */}
-        <Studio />
-
-        {/* 13 — QUY TRÌNH */}
-        <Process />
-
-        {/* 14 — LAB */}
-        <DigitalLab />
-
-        {/* 15 — CTA CUỐI */}
-        <Contact onOpenInquiry={() => setIsInquiryOpen(true)} />
+        {/* ACT 6: OBJECTION & CLOSE */}
+        <section id="act-6-close">
+          <FAQ />
+          <Contact onOpenInquiry={() => setIsInquiryOpen(true)} />
+        </section>
       </main>
 
       {/* Footer */}

@@ -34,7 +34,6 @@ export const Products: React.FC = () => {
         >
           {/* Left: Heading */}
           <div>
-            <span className="section-tag">04 — SẢN PHẨM</span>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -42,13 +41,12 @@ export const Products: React.FC = () => {
               transition={{ duration: 0.7 }}
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2rem, 4.2vw, 3.4rem)',
-                fontWeight: 700,
+                fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
+                fontWeight: 800,
                 letterSpacing: '-0.03em',
-                lineHeight: 1.08,
+                lineHeight: 1.05,
                 color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
-                marginTop: '0.5rem',
               }}
             >
               KHÔNG CHỈ LÀ

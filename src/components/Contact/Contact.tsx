@@ -37,25 +37,6 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
       />
 
       <div className="stark-container" style={{ position: 'relative', zIndex: 10 }}>
-        
-        {/* Top Tagline */}
-        <div style={{ marginBottom: '2rem' }}>
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.75rem',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: '#2457FF',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-            }}
-          >
-            <span style={{ width: '6px', height: '6px', backgroundColor: '#2457FF', borderRadius: '50%' }} />
-            15 — BẮT ĐẦU
-          </span>
-        </div>
 
         {/* Headline */}
         <div style={{ marginBottom: '3.5rem' }}>
@@ -82,11 +63,11 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
 
           <p
             style={{
-              fontSize: 'clamp(1.1rem, 2vw, 1.4rem)',
-              color: '#AAAAAA',
+              fontSize: 'clamp(1rem, 1.4vw, 1.25rem)',
+              color: '#94A3B8',
               maxWidth: '620px',
-              lineHeight: 1.5,
-              fontWeight: 500,
+              lineHeight: 1.6,
+              fontWeight: 400,
             }}
           >
             Hãy cùng nhau kiến tạo điều gì đó để mọi người luôn nhớ đến.
@@ -113,10 +94,10 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
             className="btn-primary interactive"
             data-cursor="BẮT ĐẦU"
             style={{
-              backgroundColor: '#2457FF',
+              backgroundColor: 'var(--color-accent)',
               color: '#FFFFFF',
-              padding: '17px 36px',
-              fontSize: '0.9375rem',
+              padding: '16px 36px',
+              fontSize: '0.875rem',
             }}
           >
             <span>BẮT ĐẦU DỰ ÁN</span>

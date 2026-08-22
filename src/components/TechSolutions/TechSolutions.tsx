@@ -35,7 +35,6 @@ export const TechSolutions: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">03 — GIẢI PHÁP & CÔNG NGHỆ</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',

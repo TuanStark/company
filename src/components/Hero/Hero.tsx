@@ -45,34 +45,34 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
           pointerEvents: 'none',
         }}
       >
-        <div style={{ maxWidth: '640px', pointerEvents: 'auto' }}>
-          {/* Top Pill */}
+        <div style={{ maxWidth: '680px', pointerEvents: 'auto' }}>
+          {/* Status Indicator */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            style={{ marginBottom: '1.25rem' }}
+            style={{ marginBottom: '1.5rem' }}
           >
-            <span
+            <div
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.725rem',
-                fontWeight: 700,
-                color: '#60A5FA',
-                backgroundColor: 'rgba(59, 130, 246, 0.12)',
-                padding: '5px 14px',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                color: '#E2E8F0',
+                backgroundColor: 'rgba(255, 255, 255, 0.04)',
+                padding: '6px 14px',
                 borderRadius: '100px',
-                border: '1px solid rgba(59, 130, 246, 0.28)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                letterSpacing: '0.04em',
-                boxShadow: '0 0 15px rgba(59, 130, 246, 0.15)',
+                gap: '8px',
+                letterSpacing: '0.02em',
+                backdropFilter: 'blur(12px)',
               }}
             >
-              <span style={{ width: '6px', height: '6px', backgroundColor: '#60A5FA', borderRadius: '50%', boxShadow: '0 0 8px #60A5FA' }} />
-              DIGITAL WEB STUDIO // CHUẨN SEO & HIỆU NĂNG CAO
-            </span>
+              <span style={{ width: '7px', height: '7px', backgroundColor: '#10B981', borderRadius: '50%', boxShadow: '0 0 8px #10B981' }} />
+              <span>SẴN SÀNG TIẾP NHẬN DỰ ÁN MỚI · Q3/2026</span>
+            </div>
           </motion.div>
 
           {/* Headline */}
@@ -82,22 +82,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
             transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2.4rem, 5.6vw, 5rem)',
+              fontSize: 'clamp(2.5rem, 5.8vw, 5.2rem)',
               fontWeight: 800,
-              lineHeight: 1.05,
+              lineHeight: 1.02,
               letterSpacing: '-0.04em',
               textTransform: 'uppercase',
               color: '#FFFFFF',
               marginBottom: '1.5rem',
             }}
           >
-            THIẾT KẾ WEBSITE &
+            KIẾN TẠO SẢN PHẨM SỐ
             <br />
-            TRẢI NGHIỆM SỐ
-            <br />
-            <span style={{ color: '#3B82F6', textShadow: '0 0 35px rgba(59, 130, 246, 0.45)' }}>
-              CHUYÊN NGHIỆP.
-            </span>
+            & TRẢI NGHIỆM ĐẲNG CẤP.
           </motion.h1>
 
           {/* Description */}
@@ -106,15 +102,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              fontSize: 'clamp(0.95rem, 1.3vw, 1.125rem)',
+              fontSize: 'clamp(1rem, 1.35vw, 1.15rem)',
               lineHeight: 1.65,
               color: '#94A3B8',
-              fontWeight: 500,
-              maxWidth: '540px',
-              marginBottom: '2rem',
+              fontWeight: 400,
+              maxWidth: '580px',
+              marginBottom: '2.25rem',
             }}
           >
-            S.T.A.R.K kiến tạo website doanh nghiệp, landing page và ứng dụng web chuẩn SEO, tối ưu tốc độ tải trang dưới 1.2s và gia tăng tỷ lệ chuyển đổi khách hàng.
+            Studio thiết kế UI/UX độc bản, phát triển web app hiệu năng cao và 3D tương tác dành cho các thương hiệu và nhà sáng lập mong muốn tạo dấu ấn khác biệt.
           </motion.p>
 
           {/* CTAs */}
@@ -125,32 +121,32 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
             style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}
           >
             <button
-              onClick={() => { sound.playClick(); onExploreWork(); }}
+              onClick={() => { sound.playClick(); onOpenInquiry(); }}
               className="btn-primary interactive"
               style={{
                 padding: '14px 30px',
-                backgroundColor: '#3B82F6',
+                backgroundColor: 'var(--color-accent)',
                 color: '#FFFFFF',
-                boxShadow: '0 8px 25px rgba(59, 130, 246, 0.35)',
+                boxShadow: '0 8px 25px rgba(49, 92, 255, 0.35)',
               }}
             >
-              <span>XEM KHO DỰ ÁN</span>
+              <span>BẮT ĐẦU DỰ ÁN</span>
               <ArrowUpRight size={16} />
             </button>
 
             <button
-              onClick={() => { sound.playClick(); onOpenInquiry(); }}
+              onClick={() => { sound.playClick(); onExploreWork(); }}
               className="btn-secondary interactive"
               style={{
                 padding: '13px 26px',
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
                 backdropFilter: 'blur(10px)',
                 color: '#FFFFFF',
                 borderColor: 'rgba(255, 255, 255, 0.15)',
               }}
             >
-              <span>BÁO GIÁ DỰ ÁN</span>
-              <ArrowUpRight size={16} color="#60A5FA" />
+              <span>KHÁM PHÁ DỰ ÁN</span>
+              <ArrowDown size={15} color="#94A3B8" />
             </button>
           </motion.div>
 
@@ -202,7 +198,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '6px', height: '6px', backgroundColor: '#3B82F6', borderRadius: '50%', boxShadow: '0 0 6px #3B82F6' }} />
+            <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--color-accent)', borderRadius: '50%', boxShadow: '0 0 8px var(--color-accent)' }} />
             <span>THIẾT KẾ WEB × LẬP TRÌNH REACT / NEXT.JS × TỐI ƯU CHUYỂN ĐỔI</span>
           </div>
 

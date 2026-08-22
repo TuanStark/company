@@ -51,22 +51,20 @@ export const CustomerNeeds: React.FC = () => {
       <div className="stark-container">
         {/* Header */}
         <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
-          <span className="section-tag">03 — NHU CẦU</span>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
-              fontWeight: 700,
+              fontWeight: 800,
               letterSpacing: '-0.03em',
               lineHeight: 1.05,
               color: 'var(--color-text-main)',
               textTransform: 'uppercase',
-              marginTop: '0.5rem',
             }}
           >
-            BẠN ĐANG MUỐN
+            BẠN ĐANG CẦN
             <br />
-            <span style={{ color: 'var(--color-accent)' }}>XÂY DỰNG ĐIỀU GÌ?</span>
+            <span style={{ color: 'var(--color-accent)' }}>KIẾN TẠO ĐIỀU GÌ?</span>
           </h2>
         </div>
 

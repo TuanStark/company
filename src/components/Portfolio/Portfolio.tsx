@@ -76,7 +76,6 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
           }}
         >
           <div>
-            <span className="section-tag">05 — DỰ ÁN & KHO MẪU // THỰC THI CHUẨN MỰC</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
@@ -90,21 +89,21 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
             >
               DỰ ÁN ĐÃ TRIỂN KHAI
               <br />
-              <span style={{ color: 'var(--color-accent)' }}>& KHO GIAO DIỆN MẪU.</span>
+              <span style={{ color: 'var(--color-accent)' }}>& KHO GIAO DIỆN ĐỘC BẢN.</span>
             </h2>
           </div>
 
-          <div style={{ maxWidth: '460px' }}>
+          <div style={{ maxWidth: '480px' }}>
             <p
               style={{
                 color: '#444448',
-                fontSize: '0.95rem',
+                fontSize: '1rem',
                 lineHeight: 1.65,
-                fontWeight: 500,
+                fontWeight: 400,
                 margin: 0,
               }}
             >
-              Toàn bộ các dự án mẫu và tác phẩm tiêu biểu được thiết kế theo chuẩn nhận diện thương hiệu cao cấp. Bạn có thể xem demo, chi tiết kỹ thuật hoặc yêu cầu tư vấn mẫu giao diện phù hợp.
+              Các tác phẩm tiêu biểu được thiết kế và kỹ thuật hóa theo chuẩn mực quốc tế. Trải nghiệm trực tiếp các giải pháp 3D, Web App và Brand Experience.
             </p>
           </div>
         </div>

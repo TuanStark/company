@@ -61,22 +61,20 @@ export const CaseStudy: React.FC = () => {
       <div className="stark-container">
         {/* Header */}
         <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
-          <span className="section-tag">10 — BẰNG CHỨNG</span>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2rem, 4.2vw, 3.4rem)',
-              fontWeight: 700,
+              fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
+              fontWeight: 800,
               letterSpacing: '-0.03em',
-              lineHeight: 1.08,
+              lineHeight: 1.05,
               color: '#F4F3EF',
               textTransform: 'uppercase',
-              marginTop: '0.5rem',
             }}
           >
             CHÚNG TÔI GIẢI QUYẾT
             <br />
-            <span style={{ color: 'var(--color-accent)' }}>BÀI TOÁN NHƯ THẾ NÀO.</span>
+            <span style={{ color: 'var(--color-accent)' }}>BÀI TOÁN KỸ THUẬT & TRẢI NGHIỆM.</span>
           </h2>
         </div>
 

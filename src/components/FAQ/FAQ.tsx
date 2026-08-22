@@ -71,17 +71,15 @@ export const FAQ: React.FC = () => {
         >
           {/* Left: Heading */}
           <div style={{ position: 'sticky', top: '100px' }}>
-            <span className="section-tag">11 — CÂU HỎI</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2rem, 4.2vw, 3.4rem)',
-                fontWeight: 700,
+                fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
+                fontWeight: 800,
                 letterSpacing: '-0.03em',
-                lineHeight: 1.08,
+                lineHeight: 1.05,
                 color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
-                marginTop: '0.5rem',
               }}
             >
               NHỮNG CÂU HỎI
