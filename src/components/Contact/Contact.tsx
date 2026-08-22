@@ -1,16 +1,22 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { sound } from '../../utils/sound';
+import { useMagneticHover } from '../../hooks/useScrollReveal';
 
 interface ContactProps {
   onOpenInquiry: () => void;
 }
 
 export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.2 });
+  const magnetic = useMagneticHover();
+
   return (
     <section
       id="contact"
+      ref={sectionRef}
       style={{
         paddingTop: 'clamp(6rem, 14vh, 10.5rem)',
         paddingBottom: 'clamp(6rem, 14vh, 9.5rem)',
@@ -21,8 +27,9 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
         borderTop: '1px solid rgba(243, 243, 239, 0.08)',
       }}
     >
-      {/* Subtle Radial Ambient Glow */}
+      {/* Subtle Radial Ambient Glow — Pulsing animation */}
       <div
+        className="glow-pulse"
         style={{
           position: 'absolute',
           top: '30%',
@@ -38,13 +45,9 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
 
       <div className="stark-container" style={{ position: 'relative', zIndex: 10 }}>
 
-        {/* Headline */}
+        {/* Headline — Dramatic split-text reveal */}
         <div style={{ marginBottom: '3.5rem' }}>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <h2
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.5rem, 6.5vw, 6.2rem)',
@@ -56,10 +59,26 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
               marginBottom: '1.5rem',
             }}
           >
-            BẠN CÓ MỘT DỰ ÁN
-            <br />
-            <span style={{ color: '#2457FF' }}>ĐÁNG ĐỂ XÂY DỰNG?</span>
-          </motion.h2>
+            <span className="split-line">
+              <span
+                className={`split-line-inner${isInView ? ' is-visible' : ''}`}
+                style={{ transitionDelay: '0.1s' }}
+              >
+                BẠN CÓ MỘT DỰ ÁN
+              </span>
+            </span>
+            <span className="split-line">
+              <span
+                className={`split-line-inner${isInView ? ' is-visible' : ''}`}
+                style={{
+                  transitionDelay: '0.25s',
+                  color: 'var(--color-accent)',
+                }}
+              >
+                ĐÁNG ĐỂ XÂY DỰNG?
+              </span>
+            </span>
+          </h2>
 
           <p
             style={{
@@ -68,6 +87,10 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
               maxWidth: '620px',
               lineHeight: 1.6,
               fontWeight: 400,
+              opacity: isInView ? 1 : 0,
+              filter: isInView ? 'blur(0px)' : 'blur(8px)',
+              transform: isInView ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
             }}
           >
             Hãy cùng nhau kiến tạo điều gì đó để mọi người luôn nhớ đến.
@@ -82,11 +105,27 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
             alignItems: 'center',
             gap: '2rem',
             marginBottom: '4rem',
-            borderTop: '1px solid rgba(243, 243, 239, 0.12)',
             paddingTop: '3rem',
+            opacity: isInView ? 1 : 0,
+            transform: isInView ? 'translateY(0)' : 'translateY(25px)',
+            transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s',
           }}
         >
-          <button
+          {/* Animated divider */}
+          <div
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              height: '1px',
+              backgroundColor: 'rgba(243, 243, 239, 0.12)',
+              width: isInView ? '100%' : '0%',
+              transition: 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
+            }}
+          />
+
+          <motion.button
+            ref={magnetic.ref as React.RefObject<HTMLButtonElement>}
             onClick={() => {
               sound.playClick();
               onOpenInquiry();
@@ -98,11 +137,14 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
               color: '#FFFFFF',
               padding: '16px 36px',
               fontSize: '0.875rem',
+              x: magnetic.magneticStyle.x,
+              y: magnetic.magneticStyle.y,
             }}
+            {...magnetic.handlers}
           >
             <span>BẮT ĐẦU DỰ ÁN</span>
             <ArrowUpRight size={18} />
-          </button>
+          </motion.button>
 
           <a
             href="mailto:hello@stark.digital"
@@ -118,10 +160,10 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
               gap: '10px',
               transition: 'color 0.25s ease',
             }}
-            onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = '#2457FF')}
+            onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
             onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#F3F3EF')}
           >
-            <Mail size={22} color="#2457FF" />
+            <Mail size={22} color="var(--color-accent)" />
             <span>hello@stark.digital</span>
           </a>
         </div>
@@ -137,6 +179,8 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
             fontFamily: 'var(--font-mono)',
             fontSize: '0.75rem',
             color: '#888888',
+            opacity: isInView ? 1 : 0,
+            transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.7s',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -145,8 +189,8 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
                 width: '8px',
                 height: '8px',
                 borderRadius: '50%',
-                backgroundColor: '#2457FF',
-                boxShadow: '0 0 10px #2457FF',
+                backgroundColor: 'var(--color-accent)',
+                boxShadow: '0 0 10px var(--color-accent)',
               }}
             />
             <span>HIỆN ĐANG NHẬN CÁC DỰ ÁN TUYỂN CHỌN TRONG & NGOÀI NƯỚC</span>

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 const differences = [
@@ -27,6 +27,10 @@ const differences = [
 
 export const WhyUs: React.FC = () => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isListInView = useInView(listRef, { amount: 0.1 });
 
   return (
     <section
@@ -40,8 +44,9 @@ export const WhyUs: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
+        {/* Header — Clip reveal */}
         <div
+          ref={headerRef}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -54,6 +59,7 @@ export const WhyUs: React.FC = () => {
         >
           <div>
             <h2
+              className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
@@ -69,23 +75,31 @@ export const WhyUs: React.FC = () => {
               <span style={{ color: 'var(--color-accent)' }}>PHẢI CÓ MỤC ĐÍCH.</span>
             </h2>
           </div>
-          <p style={{ color: '#AAAAAA', fontSize: '1rem', lineHeight: 1.65, maxWidth: '480px' }}>
+          <p
+            style={{
+              color: '#94A3B8',
+              fontSize: '1rem',
+              lineHeight: 1.65,
+              maxWidth: '480px',
+              opacity: isHeaderInView ? 1 : 0,
+              filter: isHeaderInView ? 'blur(0px)' : 'blur(6px)',
+              transform: isHeaderInView ? 'translateY(0)' : 'translateY(15px)',
+              transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
+            }}
+          >
             Nhiều website đẹp nhưng không hiệu quả. Chúng tôi tin rằng thiết kế tốt
             phải giải quyết bài toán kinh doanh — không chỉ để ngắm.
           </p>
         </div>
 
-        {/* Differences List */}
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
+        {/* Differences List — Alternating slide (odd from left, even from right) */}
+        <div ref={listRef} style={{ display: 'flex', flexDirection: 'column' }}>
           {differences.map((diff, idx) => {
             const isHovered = hoveredIdx === idx;
+            const isOdd = idx % 2 === 0;
             return (
-              <motion.div
+              <div
                 key={diff.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 style={{
@@ -96,15 +110,19 @@ export const WhyUs: React.FC = () => {
                   padding: 'clamp(1.25rem, 2vw, 1.75rem) 0',
                   borderBottom: '1px solid rgba(244, 243, 239, 0.06)',
                   cursor: 'default',
-                  transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                  transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
+                  transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: isListInView
+                    ? (isHovered ? 'translateX(8px)' : 'translateX(0)')
+                    : (isOdd ? 'translateX(-50px)' : 'translateX(50px)'),
+                  opacity: isListInView ? 1 : 0,
+                  transitionDelay: isListInView ? `${0.1 + idx * 0.08}s` : '0s',
                 }}
               >
                 <span
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
-                    color: isHovered ? 'var(--color-accent)' : '#666666',
+                    color: isHovered ? 'var(--color-accent)' : '#64748B',
                     fontWeight: 600,
                     transition: 'color 0.3s ease',
                     minWidth: '32px',
@@ -133,7 +151,7 @@ export const WhyUs: React.FC = () => {
                     minWidth: '250px',
                     maxWidth: '450px',
                     fontSize: '0.9rem',
-                    color: '#999999',
+                    color: '#94A3B8',
                     lineHeight: 1.55,
                     margin: 0,
                   }}
@@ -145,7 +163,7 @@ export const WhyUs: React.FC = () => {
                   color={isHovered ? 'var(--color-accent)' : '#555555'}
                   style={{ transition: 'color 0.3s ease', flexShrink: 0 }}
                 />
-              </motion.div>
+              </div>
             );
           })}
         </div>

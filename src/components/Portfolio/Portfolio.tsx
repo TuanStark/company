@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import React, { useState, useMemo, useRef } from 'react';
+import { AnimatePresence, useInView } from 'framer-motion';
 import { projectsData } from '../../data/projects';
 import { ProjectCard } from './ProjectCard';
 import { sound } from '../../utils/sound';
@@ -13,6 +13,11 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showAllProjects, setShowAllProjects] = useState<boolean>(true);
+
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isGridInView = useInView(gridRef, { amount: 0.1 });
 
   const filterCategories = [
     { id: 'ALL', label: 'TẤT CẢ (10)' },
@@ -62,8 +67,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
     >
       <div className="stark-container">
         
-        {/* Section Header */}
+        {/* Section Header — Clip reveal */}
         <div
+          ref={headerRef}
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -71,12 +77,12 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
             justifyContent: 'space-between',
             gap: '2rem',
             marginBottom: 'clamp(2.5rem, 4vw, 3.5rem)',
-            borderBottom: '1px solid rgba(20, 20, 22, 0.08)',
             paddingBottom: '2rem',
           }}
         >
           <div>
             <h2
+              className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 5vw, 4.2rem)',
@@ -93,7 +99,15 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
             </h2>
           </div>
 
-          <div style={{ maxWidth: '480px' }}>
+          <div
+            style={{
+              maxWidth: '480px',
+              opacity: isHeaderInView ? 1 : 0,
+              filter: isHeaderInView ? 'blur(0px)' : 'blur(6px)',
+              transform: isHeaderInView ? 'translateY(0)' : 'translateY(15px)',
+              transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
+            }}
+          >
             <p
               style={{
                 color: '#444448',
@@ -108,6 +122,17 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
           </div>
         </div>
 
+        {/* Animated divider */}
+        <div
+          style={{
+            height: '1px',
+            backgroundColor: 'rgba(20, 20, 22, 0.08)',
+            marginBottom: '2rem',
+            width: isHeaderInView ? '100%' : '0%',
+            transition: 'width 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
+          }}
+        />
+
         {/* Filter Categories Ribbon & Quick Search Toolbar */}
         <div
           style={{
@@ -117,6 +142,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
             justifyContent: 'space-between',
             gap: '1rem',
             marginBottom: '2.5rem',
+            opacity: isHeaderInView ? 1 : 0,
+            transform: isHeaderInView ? 'translateY(0)' : 'translateY(15px)',
+            transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
           }}
         >
           {/* Categories */}
@@ -202,7 +230,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
           </div>
         </div>
 
-        {/* Multi-Column Project Grid Layout (Easier to scan and view!) */}
+        {/* Multi-Column Project Grid Layout — Staggered scale entrance */}
         {filteredProjects.length === 0 ? (
           <div
             style={{
@@ -229,6 +257,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
           </div>
         ) : (
           <div
+            ref={gridRef}
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
@@ -237,19 +266,27 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
             }}
           >
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <ProjectCard
+              {filteredProjects.map((project, idx) => (
+                <div
                   key={project.id}
-                  project={project}
-                  onInquireProject={(p) => {
-                    if (onOpenInquiry) {
-                      onOpenInquiry(p.title);
-                    } else {
-                      const el = document.getElementById('contact');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }
+                  style={{
+                    opacity: isGridInView ? 1 : 0,
+                    transform: isGridInView ? 'scale(1) translateY(0)' : 'scale(0.92) translateY(25px)',
+                    transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.08 + idx * 0.07}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.08 + idx * 0.07}s`,
                   }}
-                />
+                >
+                  <ProjectCard
+                    project={project}
+                    onInquireProject={(p) => {
+                      if (onOpenInquiry) {
+                        onOpenInquiry(p.title);
+                      } else {
+                        const el = document.getElementById('contact');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }}
+                  />
+                </div>
               ))}
             </AnimatePresence>
           </div>
@@ -295,3 +332,4 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
     </section>
   );
 };
+

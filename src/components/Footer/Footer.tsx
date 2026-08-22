@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { sound } from '../../utils/sound';
 
 export const Footer: React.FC = () => {
+  const footerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(footerRef, { amount: 0.15 });
+
   const scrollTo = (id: string) => {
     sound.playClick();
     const el = document.getElementById(id);
@@ -10,6 +14,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer
+      ref={footerRef}
       style={{
         backgroundColor: '#0D0D0F',
         color: '#F3F3EF',
@@ -30,8 +35,14 @@ export const Footer: React.FC = () => {
             borderBottom: '1px solid rgba(243, 243, 239, 0.08)',
           }}
         >
-          {/* Logo & Philosophy */}
-          <div>
+          {/* Logo & Philosophy — stagger column 1 */}
+          <div
+            style={{
+              opacity: isInView ? 1 : 0,
+              transform: isInView ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s',
+            }}
+          >
             <span
               style={{
                 fontFamily: 'var(--font-display)',
@@ -59,8 +70,14 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Directory Navigation Links */}
-          <div>
+          {/* Directory Navigation Links — stagger column 2 */}
+          <div
+            style={{
+              opacity: isInView ? 1 : 0,
+              transform: isInView ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s',
+            }}
+          >
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
@@ -111,8 +128,14 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Social Presence */}
-          <div>
+          {/* Social Presence — stagger column 3 */}
+          <div
+            style={{
+              opacity: isInView ? 1 : 0,
+              transform: isInView ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
+            }}
+          >
             <span
               style={{
                 fontFamily: 'var(--font-mono)',

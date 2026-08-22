@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
 const values = [
   {
@@ -25,6 +25,11 @@ const values = [
 ];
 
 export const Studio: React.FC = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isGridInView = useInView(gridRef, { amount: 0.1 });
+
   return (
     <section
       id="studio"
@@ -36,8 +41,9 @@ export const Studio: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
+        {/* Header — Clip reveal heading + blur dissolve description */}
         <div
+          ref={headerRef}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -48,6 +54,7 @@ export const Studio: React.FC = () => {
         >
           <div>
             <h2
+              className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
@@ -64,7 +71,14 @@ export const Studio: React.FC = () => {
             </h2>
           </div>
 
-          <div>
+          <div
+            style={{
+              opacity: isHeaderInView ? 1 : 0,
+              filter: isHeaderInView ? 'blur(0px)' : 'blur(6px)',
+              transform: isHeaderInView ? 'translateY(0)' : 'translateY(15px)',
+              transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
+            }}
+          >
             <p
               style={{
                 fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
@@ -86,8 +100,9 @@ export const Studio: React.FC = () => {
           </div>
         </div>
 
-        {/* Values Grid */}
+        {/* Values Grid — 3D perspective entrance */}
         <div
+          ref={gridRef}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -95,17 +110,24 @@ export const Studio: React.FC = () => {
           }}
         >
           {values.map((v, idx) => (
-            <motion.div
+            <div
               key={v.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.06 }}
               style={{
                 backgroundColor: 'var(--color-card)',
                 borderRadius: '20px',
                 padding: 'clamp(1.5rem, 3vw, 2.25rem)',
                 border: '1px solid var(--color-border)',
+                opacity: isGridInView ? 1 : 0,
+                transform: isGridInView
+                  ? 'perspective(1000px) rotateY(0deg) translateZ(0)'
+                  : 'perspective(1000px) rotateY(5deg) translateZ(-20px)',
+                transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.08}s, border-color 0.3s ease`,
+              }}
+              onMouseOver={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-accent)';
+              }}
+              onMouseOut={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(20, 20, 22, 0.08)';
               }}
             >
               <span
@@ -132,7 +154,7 @@ export const Studio: React.FC = () => {
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
                 {v.desc}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

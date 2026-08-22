@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 
 const products = [
   'WEBSITE THƯƠNG HIỆU',
@@ -13,9 +13,15 @@ const products = [
 ];
 
 export const Products: React.FC = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const tagsRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.3 });
+  const isTagsInView = useInView(tagsRef, { amount: 0.3 });
+
   return (
     <section
       id="products"
+      ref={sectionRef}
       style={{
         paddingTop: 'var(--section-py)',
         paddingBottom: 'var(--section-py)',
@@ -32,13 +38,10 @@ export const Products: React.FC = () => {
             alignItems: 'start',
           }}
         >
-          {/* Left: Heading */}
+          {/* Left: Heading — Clip reveal */}
           <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+            <h2
+              className={`clip-reveal${isInView ? ' is-visible' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
@@ -52,7 +55,7 @@ export const Products: React.FC = () => {
               KHÔNG CHỈ LÀ
               <br />
               <span style={{ color: 'var(--color-accent)' }}>MỘT WEBSITE.</span>
-            </motion.h2>
+            </h2>
           </div>
 
           {/* Right: Description + Product List */}
@@ -63,14 +66,19 @@ export const Products: React.FC = () => {
                 color: 'var(--color-text-main)',
                 lineHeight: 1.65,
                 fontWeight: 500,
+                opacity: isInView ? 1 : 0,
+                filter: isInView ? 'blur(0px)' : 'blur(6px)',
+                transform: isInView ? 'translateY(0)' : 'translateY(15px)',
+                transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
               }}
             >
               S.T.A.R.K kết hợp chiến lược, thiết kế, công nghệ và tương tác để
               tạo ra những sản phẩm số vừa đẹp, vừa có mục đích.
             </p>
 
-            {/* Product Tags */}
+            {/* Product Tags — Staggered scale entrance */}
             <div
+              ref={tagsRef}
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -82,10 +90,6 @@ export const Products: React.FC = () => {
               {products.map((product, idx) => (
                 <motion.span
                   key={product}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: idx * 0.04 }}
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontSize: '0.85rem',
@@ -97,7 +101,9 @@ export const Products: React.FC = () => {
                     fontWeight: 600,
                     letterSpacing: '0.02em',
                     cursor: 'default',
-                    transition: 'all 0.3s ease',
+                    opacity: isTagsInView ? 1 : 0,
+                    transform: isTagsInView ? 'scale(1)' : 'scale(0.85)',
+                    transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.05}s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.1 + idx * 0.05}s, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease`,
                   }}
                   whileHover={{
                     backgroundColor: 'var(--color-text-main)',

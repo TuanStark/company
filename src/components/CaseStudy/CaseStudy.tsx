@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
 const caseStudies = [
   {
@@ -47,6 +47,11 @@ const caseStudies = [
 ];
 
 export const CaseStudy: React.FC = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isCardsInView = useInView(cardsRef, { amount: 0.1 });
+
   return (
     <section
       id="case-study"
@@ -59,9 +64,10 @@ export const CaseStudy: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
-        <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
+        {/* Header — Clip reveal */}
+        <div ref={headerRef} style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
           <h2
+            className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
@@ -78,18 +84,17 @@ export const CaseStudy: React.FC = () => {
           </h2>
         </div>
 
-        {/* Case Studies */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(3rem, 6vw, 5rem)' }}>
+        {/* Case Studies — Accordion entrance */}
+        <div ref={cardsRef} style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(3rem, 6vw, 5rem)' }}>
           {caseStudies.map((cs, idx) => (
-            <motion.article
+            <article
               key={cs.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
               style={{
                 borderTop: '1px solid rgba(244, 243, 239, 0.1)',
                 paddingTop: 'clamp(2rem, 4vw, 3rem)',
+                opacity: isCardsInView ? 1 : 0,
+                transform: isCardsInView ? 'translateY(0)' : 'translateY(40px)',
+                transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.15}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.15}s`,
               }}
             >
               {/* Meta */}
@@ -199,7 +204,7 @@ export const CaseStudy: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

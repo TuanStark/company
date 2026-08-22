@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Check, ArrowUpRight, Sparkles, Clock, ShieldCheck, Zap, KeyRound, Headphones } from 'lucide-react';
 import { sound } from '../../utils/sound';
 
@@ -93,6 +93,11 @@ const guarantees = [
 ];
 
 export const Investment: React.FC = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isGridInView = useInView(gridRef, { amount: 0.1 });
+
   const handleSelectTier = (_tier: PricingTier) => {
     sound.playClick();
     const contactSection = document.getElementById('contact');
@@ -114,8 +119,9 @@ export const Investment: React.FC = () => {
     >
       <div className="stark-container">
         
-        {/* Section Header (Chuẩn Convention Website) */}
+        {/* Section Header — Clip reveal */}
         <div
+          ref={headerRef}
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -129,6 +135,7 @@ export const Investment: React.FC = () => {
         >
           <div>
             <h2
+              className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
@@ -160,8 +167,9 @@ export const Investment: React.FC = () => {
           </div>
         </div>
 
-        {/* 4-Column Pricing Cards Grid (Gọn gàng, dễ hiểu, không lan man) */}
+        {/* 4-Column Pricing Cards Grid — 3D perspective entrance */}
         <div
+          ref={gridRef}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -175,10 +183,6 @@ export const Investment: React.FC = () => {
             return (
               <motion.div
                 key={tier.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.07 }}
                 style={{
                   backgroundColor: isPopular ? '#FFFFFF' : 'var(--color-card)',
                   borderRadius: '20px',
@@ -191,10 +195,14 @@ export const Investment: React.FC = () => {
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   position: 'relative',
-                  transition: 'all 0.3s ease',
+                  opacity: isGridInView ? 1 : 0,
+                  transform: isGridInView
+                    ? 'perspective(1000px) rotateY(0deg) translateZ(0) translateY(0)'
+                    : 'perspective(1000px) rotateY(6deg) translateZ(-30px) translateY(20px)',
+                  transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.1}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.1}s, box-shadow 0.3s ease, border-color 0.3s ease`,
                 }}
                 whileHover={{
-                  transform: 'translateY(-4px)',
+                  translateY: -4,
                   boxShadow: isPopular
                     ? '0 20px 45px rgba(49, 92, 255, 0.18)'
                     : '0 10px 25px rgba(0, 0, 0, 0.06)',

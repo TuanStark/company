@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
 const steps = [
   {
@@ -41,6 +41,11 @@ const steps = [
 ];
 
 export const Process: React.FC = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isGridInView = useInView(gridRef, { amount: 0.1 });
+
   return (
     <section
       id="process"
@@ -52,9 +57,10 @@ export const Process: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
-        <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
+        {/* Header — Clip reveal */}
+        <div ref={headerRef} style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
           <h2
+            className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
@@ -71,15 +77,18 @@ export const Process: React.FC = () => {
           </h2>
         </div>
 
-        {/* Timeline */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
+        {/* Timeline — Sequential reveal with 3D perspective */}
+        <div
+          ref={gridRef}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '1.25rem',
+          }}
+        >
           {steps.map((step, idx) => (
-            <motion.div
+            <div
               key={step.number}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.06 }}
               style={{
                 backgroundColor: 'var(--color-card)',
                 borderRadius: '20px',
@@ -89,7 +98,11 @@ export const Process: React.FC = () => {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: '1rem',
-                transition: 'border-color 0.3s ease',
+                transition: `border-color 0.3s ease, opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.1}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.1}s`,
+                opacity: isGridInView ? 1 : 0,
+                transform: isGridInView
+                  ? 'perspective(1000px) rotateY(0deg) translateZ(0)'
+                  : 'perspective(1000px) rotateY(6deg) translateZ(-30px)',
               }}
               onMouseOver={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-accent)';
@@ -140,7 +153,7 @@ export const Process: React.FC = () => {
                   {step.desc}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

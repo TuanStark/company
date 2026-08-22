@@ -183,6 +183,72 @@ body {
   scrollbar-width: none;
 }
 
+/* ─── Cybernetic Curtain: Animation Keyframes ─── */
+
+/* Heading clip-path reveal (left-to-right laser cut) */
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clip-reveal.is-visible {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* Center-out clip reveal (for taglines) */
+.clip-reveal-center {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clip-reveal-center.is-visible {
+  clip-path: inset(0 0% 0 0%);
+}
+
+/* Line grow animation (for dividers) */
+.line-grow {
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.line-grow.is-visible {
+  width: 100%;
+}
+
+/* Counter pulse (scale bounce when counter finishes) */
+@keyframes counterPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.counter-complete {
+  animation: counterPulse 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ambient glow pulse (for Contact section) */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.08; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.14; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.glow-pulse {
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+/* Split text line overflow container */
+.split-line {
+  display: block;
+  overflow: hidden;
+}
+
+.split-line-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-line-inner.is-visible {
+  transform: translateY(0);
+}
+
 /* Accessibility: Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -192,6 +258,23 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .clip-reveal,
+  .clip-reveal-center {
+    clip-path: none !important;
+  }
+
+  .split-line-inner {
+    transform: none !important;
+  }
+
+  .line-grow {
+    width: 100% !important;
+  }
+
+  .glow-pulse {
+    animation: none !important;
   }
 }
 

@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { useInView } from 'framer-motion';
 
 const capabilities = [
   {
@@ -21,6 +21,11 @@ const capabilities = [
 ];
 
 export const CapabilitiesSection: React.FC = () => {
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isGridInView = useInView(gridRef, { amount: 0.1 });
+
   return (
     <section
       id="capabilities"
@@ -32,9 +37,10 @@ export const CapabilitiesSection: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
-        <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
+        {/* Header — Clip reveal */}
+        <div ref={headerRef} style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
           <h2
+            className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
@@ -51,8 +57,9 @@ export const CapabilitiesSection: React.FC = () => {
           </h2>
         </div>
 
-        {/* 4-Column Grid */}
+        {/* 4-Column Grid — Staggered scale entrance */}
         <div
+          ref={gridRef}
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -60,17 +67,22 @@ export const CapabilitiesSection: React.FC = () => {
           }}
         >
           {capabilities.map((cap, idx) => (
-            <motion.div
+            <div
               key={cap.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
               style={{
                 backgroundColor: 'var(--color-card)',
                 borderRadius: '20px',
                 padding: 'clamp(1.5rem, 3vw, 2.5rem)',
                 border: '1px solid var(--color-border)',
+                opacity: isGridInView ? 1 : 0,
+                transform: isGridInView ? 'scale(1) translateY(0)' : 'scale(0.92) translateY(25px)',
+                transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.1}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.1}s, border-color 0.3s ease`,
+              }}
+              onMouseOver={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-accent)';
+              }}
+              onMouseOut={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(20, 20, 22, 0.08)';
               }}
             >
               <span
@@ -116,7 +128,7 @@ export const CapabilitiesSection: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

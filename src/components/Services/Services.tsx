@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 const services = [
@@ -15,6 +15,10 @@ const services = [
 
 export const Services: React.FC = () => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isListInView = useInView(listRef, { amount: 0.1 });
 
   return (
     <section
@@ -27,9 +31,10 @@ export const Services: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
-        <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
+        {/* Header — Clip reveal */}
+        <div ref={headerRef} style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
           <h2
+            className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
@@ -46,17 +51,23 @@ export const Services: React.FC = () => {
           </h2>
         </div>
 
-        {/* Editorial Service List */}
-        <div style={{ borderTop: '1px solid var(--color-border)' }}>
+        {/* Animated divider line */}
+        <div
+          style={{
+            height: '1px',
+            backgroundColor: 'var(--color-border)',
+            width: isHeaderInView ? '100%' : '0%',
+            transition: 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
+          }}
+        />
+
+        {/* Editorial Service List — Staggered slide-in from right */}
+        <div ref={listRef}>
           {services.map((service, idx) => {
             const isHovered = hoveredIdx === idx;
             return (
-              <motion.div
+              <div
                 key={service.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.04 }}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 style={{
@@ -70,6 +81,12 @@ export const Services: React.FC = () => {
                   cursor: 'default',
                   transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                   transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
+                  // Staggered entrance from right
+                  opacity: isListInView ? 1 : 0,
+                  ...(isListInView
+                    ? {}
+                    : { transform: `translateX(50px)` }),
+                  transitionDelay: isListInView ? `${0.08 + idx * 0.06}s` : '0s',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem', flex: 1, minWidth: '280px' }}>
@@ -120,7 +137,7 @@ export const Services: React.FC = () => {
                   color={isHovered ? 'var(--color-accent)' : 'var(--color-text-subtle)'}
                   style={{ transition: 'color 0.3s ease', flexShrink: 0 }}
                 />
-              </motion.div>
+              </div>
             );
           })}
         </div>

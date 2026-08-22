@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 const needs = [
@@ -37,6 +37,10 @@ const needs = [
 
 export const CustomerNeeds: React.FC = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
+  const isListInView = useInView(listRef, { amount: 0.1 });
 
   return (
     <section
@@ -49,9 +53,10 @@ export const CustomerNeeds: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header */}
-        <div style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
+        {/* Header — Clip reveal */}
+        <div ref={headerRef} style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
           <h2
+            className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
@@ -68,17 +73,13 @@ export const CustomerNeeds: React.FC = () => {
           </h2>
         </div>
 
-        {/* Editorial List */}
-        <div style={{ borderTop: '1px solid var(--color-border)' }}>
+        {/* Editorial List — Staggered entrance */}
+        <div ref={listRef} style={{ borderTop: '1px solid var(--color-border)' }}>
           {needs.map((need, idx) => {
             const isHovered = hoveredId === need.id;
             return (
-              <motion.div
+              <div
                 key={need.id}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 onMouseEnter={() => setHoveredId(need.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 style={{
@@ -90,8 +91,12 @@ export const CustomerNeeds: React.FC = () => {
                   padding: 'clamp(1.25rem, 2.5vw, 2rem) 0',
                   borderBottom: '1px solid var(--color-border)',
                   cursor: 'pointer',
-                  transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                  transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
+                  transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+                  transform: isListInView
+                    ? (isHovered ? 'translateX(8px)' : 'translateX(0)')
+                    : 'translateX(40px)',
+                  opacity: isListInView ? 1 : 0,
+                  transitionDelay: isListInView ? `${0.08 + idx * 0.06}s` : '0s',
                 }}
               >
                 {/* Left: Number + Title */}
@@ -164,7 +169,7 @@ export const CustomerNeeds: React.FC = () => {
                     style={{ transition: 'color 0.3s ease', flexShrink: 0 }}
                   />
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
