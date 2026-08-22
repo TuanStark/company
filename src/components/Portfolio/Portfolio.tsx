@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { AnimatePresence, useInView } from 'framer-motion';
-import { projectsData } from '../../data/projects';
+import { Project, projectsData } from '../../data/projects';
 import { ProjectCard } from './ProjectCard';
+import { ProjectModal } from './ProjectModal';
 import { sound } from '../../utils/sound';
 import { ArrowRight, Layers, Search } from 'lucide-react';
 
@@ -9,6 +10,7 @@ export const Portfolio: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showAllProjects, setShowAllProjects] = useState<boolean>(true);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const headerRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -296,6 +298,7 @@ export const Portfolio: React.FC = () => {
                 >
                   <ProjectCard
                     project={project}
+                    onSelectProject={(p) => setSelectedProject(p)}
                     onInquireProject={() => {
                       window.open('https://zalo.me/0845663357', '_blank');
                     }}
@@ -341,6 +344,16 @@ export const Portfolio: React.FC = () => {
             </button>
           </div>
         )}
+
+        {/* Project Detail Case Study Modal */}
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          onNextProject={(nextId) => {
+            const next = projectsData.find((p) => p.id === nextId);
+            if (next) setSelectedProject(next);
+          }}
+        />
 
       </div>
     </section>

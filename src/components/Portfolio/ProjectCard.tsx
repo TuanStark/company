@@ -1,36 +1,22 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowUpRight } from 'lucide-react';
+import { Sparkles, ArrowUpRight, Eye } from 'lucide-react';
 import { Project } from '../../data/projects';
-import { M4XViewer } from './M4XViewer';
 import { sound } from '../../utils/sound';
 
 interface ProjectCardProps {
   project: Project;
   onInquireProject?: (project: Project) => void;
+  onSelectProject?: (project: Project) => void;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   onInquireProject,
+  onSelectProject,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
-
-  // Gradient accents based on category
-  const getCategoryGradient = (cat: string) => {
-    switch (cat) {
-      case '3D / WEBGL':
-        return 'linear-gradient(135deg, #181c2b 0%, #0d111a 100%)';
-      case 'THƯƠNG MẠI ĐIỆN TỬ':
-        return 'linear-gradient(135deg, #241c2b 0%, #110d1a 100%)';
-      case 'SẢN PHẨM SỐ':
-        return 'linear-gradient(135deg, #122129 0%, #091319 100%)';
-      case 'THIẾT KẾ WEB':
-        return 'linear-gradient(135deg, #202022 0%, #111113 100%)';
-      default:
-        return 'linear-gradient(135deg, #1d1b26 0%, #0e0d14 100%)';
-    }
-  };
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   const getAccentColor = (cat: string) => {
     switch (cat) {
@@ -49,12 +35,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   const accentColor = getAccentColor(project.categoryTag);
 
-  const handleInquire = () => {
+  const handleInquire = (e: React.MouseEvent) => {
+    e.stopPropagation();
     sound.playClick();
     if (onInquireProject) {
       onInquireProject(project);
     } else {
       window.open('https://zalo.me/0845663357', '_blank');
+    }
+  };
+
+  const handleCardClick = () => {
+    if (onSelectProject) {
+      sound.playClick();
+      onSelectProject(project);
     }
   };
 
@@ -67,20 +61,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={handleCardClick}
+      className="interactive"
+      data-cursor={onSelectProject ? "XEM CHI TIẾT" : undefined}
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: '20px',
         border: isHovered ? `1px solid ${accentColor}` : '1px solid rgba(20, 20, 22, 0.09)',
         overflow: 'hidden',
         boxShadow: isHovered
-          ? '0 18px 40px rgba(0, 0, 0, 0.08)'
+          ? '0 20px 45px rgba(0, 0, 0, 0.09)'
           : '0 4px 16px rgba(0, 0, 0, 0.02)',
         transition: 'border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease',
-        transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
+        transform: isHovered ? 'translateY(-5px)' : 'translateY(0)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         height: '100%',
+        cursor: onSelectProject ? 'pointer' : 'default',
       }}
     >
       {/* 1. Window Frame Bar (Mac-OS browser style) */}
@@ -139,89 +137,167 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </span>
       </div>
 
-      {/* 2. Interactive Preview Window Area */}
+      {/* 2. Project Cover Image Preview Window */}
       <div
         style={{
           height: '240px',
           backgroundColor: '#111113',
           position: 'relative',
           overflow: 'hidden',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
         }}
       >
-        {project.hasInteractive3D && project.model3DType === 'm4x' ? (
-          <div style={{ width: '100%', height: '100%' }}>
-            <M4XViewer />
-          </div>
-        ) : (
-          <div
+        {/* Real Cover Image */}
+        <motion.img
+          src={project.coverImage}
+          alt={project.title}
+          loading="lazy"
+          onLoad={() => setImageLoaded(true)}
+          animate={{
+            scale: isHovered ? 1.07 : 1,
+          }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: 'block',
+            filter: imageLoaded ? 'none' : 'blur(8px)',
+            transition: 'filter 0.3s ease',
+          }}
+        />
+
+        {/* Dark Scrim Gradient for text legibility & premium tone */}
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to top, rgba(14, 14, 16, 0.9) 0%, rgba(14, 14, 16, 0.25) 50%, rgba(14, 14, 16, 0.4) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Top Badges */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '12px',
+            left: '12px',
+            right: '12px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            pointerEvents: 'none',
+            zIndex: 2,
+          }}
+        >
+          <span
             style={{
-              width: '100%',
-              height: '100%',
-              background: getCategoryGradient(project.categoryTag),
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-              padding: '1.5rem',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.625rem',
+              fontWeight: 700,
+              color: '#FFFFFF',
+              backgroundColor: 'rgba(15, 15, 18, 0.75)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              padding: '3px 9px',
+              borderRadius: '100px',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              letterSpacing: '0.04em',
             }}
           >
-            {/* Ambient Graphic Accent */}
-            <motion.div
-              animate={{
-                scale: isHovered ? 1.08 : 1,
-                rotate: isHovered ? 5 : 0,
-              }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                width: '110px',
-                height: '110px',
-                borderRadius: project.categoryTag === 'THƯƠNG MẠI ĐIỆN TỬ' ? '50%' : '18px',
-                border: `1px solid ${accentColor}40`,
-                backgroundColor: `${accentColor}15`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: `0 12px 30px ${accentColor}20`,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '2.5rem',
-                  fontWeight: 800,
-                  color: '#FFFFFF',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                {project.number}
-              </span>
-            </motion.div>
+            {project.number} // {project.year}
+          </span>
 
-            {/* Quick Badge at bottom of preview */}
-            <div
+          {project.hasInteractive3D && (
+            <span
               style={{
-                position: 'absolute',
-                bottom: '12px',
-                left: '14px',
-                right: '14px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.65rem',
-                color: 'rgba(255, 255, 255, 0.65)',
+                fontSize: '0.585rem',
+                fontWeight: 800,
+                color: '#FFD700',
+                backgroundColor: 'rgba(0, 0, 0, 0.75)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+                padding: '3px 8px',
+                borderRadius: '100px',
+                border: '1px solid rgba(255, 215, 0, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
               }}
             >
-              <span>{project.client}</span>
-              <span style={{ color: accentColor, fontWeight: 700 }}>
-                {project.metrics.value}
-              </span>
-            </div>
-          </div>
+              <Sparkles size={10} />
+              <span>3D WEBGL</span>
+            </span>
+          )}
+        </div>
+
+        {/* Bottom Bar: Client Name & Key Metric */}
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '12px',
+            left: '14px',
+            right: '14px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.7rem',
+            color: 'rgba(255, 255, 255, 0.95)',
+            pointerEvents: 'none',
+            zIndex: 2,
+          }}
+        >
+          <span style={{ fontWeight: 600, letterSpacing: '0.02em', textShadow: '0 2px 6px rgba(0,0,0,0.8)' }}>
+            {project.client}
+          </span>
+          <span
+            style={{
+              color: '#FFFFFF',
+              backgroundColor: accentColor,
+              fontWeight: 800,
+              fontSize: '0.675rem',
+              padding: '2px 9px',
+              borderRadius: '6px',
+              boxShadow: `0 2px 10px ${accentColor}60`,
+            }}
+          >
+            {project.metrics.value}
+          </span>
+        </div>
+
+        {/* Hover Eye indicator on image */}
+        {onSelectProject && (
+          <motion.div
+            initial={false}
+            animate={{ opacity: isHovered ? 1 : 0, scale: isHovered ? 1 : 0.8 }}
+            transition={{ duration: 0.25 }}
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              zIndex: 3,
+              backgroundColor: 'rgba(20, 20, 24, 0.85)',
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              padding: '8px 16px',
+              borderRadius: '100px',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              color: '#FFFFFF',
+              fontFamily: 'var(--font-body)',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              pointerEvents: 'none',
+            }}
+          >
+            <Eye size={13} color="var(--color-accent)" />
+            <span>Xem Case Study</span>
+          </motion.div>
         )}
       </div>
 

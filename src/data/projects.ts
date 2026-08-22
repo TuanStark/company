@@ -8,6 +8,8 @@ export interface Project {
   client: string;
   brief: string;
   description: string;
+  coverImage: string;
+  galleryImages?: string[];
   tags: string[];
   metrics: { label: string; value: string };
   isFeaturedOnHome?: boolean;
@@ -37,6 +39,11 @@ export const projectsData: Project[] = [
     client: 'M4X Automotive Engineering',
     brief: 'Bộ cấu hình 3D tương tác thời gian thực cho dòng siêu xe điện hiệu năng cao.',
     description: 'Trải nghiệm cấu hình 3D thời gian thực với vật liệu sơn metallic, sợi carbon vật lý PBR và tương tác mượt mà chuẩn 60 FPS trên mọi trình duyệt.',
+    coverImage: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Three.js', 'Shader GLSL Tùy Chỉnh', 'Vật Liệu PBR', 'Biên Đạo Chuyển Động GSAP'],
     metrics: { label: 'TỐC ĐỘ KHUNG HÌNH THỜI GIAN THỰC', value: '60 FPS' },
     isFeaturedOnHome: true,
@@ -80,6 +87,11 @@ export const projectsData: Project[] = [
     client: 'AURA Maison Paris',
     brief: 'Nền tảng thương mại điện tử xa xỉ với nhịp điệu tương tác tinh tế và trải nghiệm mua sắm không độ trễ.',
     description: 'Tái định nghĩa trải nghiệm mua sắm thời trang cao cấp trên không gian số với kiến trúc Headless Commerce, chuyển động cuộn quán tính và tỷ lệ thị giác biên tập thời thượng.',
+    coverImage: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Headless Shopify', 'React / TypeScript', 'Lenis Smooth Scroll', 'Tailored Micro-Interactions'],
     metrics: { label: 'TỶ LỆ CHUYỂN ĐỔI ĐƠN HÀNG', value: '+87%' },
     isFeaturedOnHome: true,
@@ -121,6 +133,11 @@ export const projectsData: Project[] = [
     client: 'MONOLITH Spatial Atelier',
     brief: 'Trải nghiệm số tôn vinh ngôn ngữ kiến trúc tối giản và các công trình mang tầm biểu tượng.',
     description: 'Một không gian số mang tính tượng đài, sử dụng cấu trúc tỷ lệ vàng, tương tác cuộn ngang và chất liệu hình ảnh điện ảnh để khắc họa tầm nhìn kiến trúc bền vững.',
+    coverImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['GSAP Timeline', 'Horizontal Scroll', 'Nghệ Thuật Chữ Kiến Trúc', 'Mã Nguồn Tối Ưu'],
     metrics: { label: 'THỜI GIAN LƯU TRANG TRUNG BÌNH', value: '5M 12S' },
     isFeaturedOnHome: true,
@@ -156,6 +173,11 @@ export const projectsData: Project[] = [
     client: 'NOVA Financial Technologies',
     brief: 'Hệ thống thiết kế và giao diện bảng điều khiển quản trị tài chính doanh nghiệp toàn cầu.',
     description: 'Tái định nghĩa phần mềm tài chính phức tạp thành một giao diện thanh lịch, trực quan với luồng dữ liệu thời gian thực và biểu đồ tài chính động lực.',
+    coverImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Hệ Thống Thiết Kế UI/UX', 'Biểu Đồ Thời Gian Thực', 'Next.js', 'Tailwind CSS'],
     metrics: { label: 'TỐC ĐỘ XỬ LÝ GIAO DỊCH', value: '45MS' },
     isFeaturedOnHome: true,
@@ -191,6 +213,11 @@ export const projectsData: Project[] = [
     client: 'VANTA Mobility',
     brief: 'Trang đích ra mắt toàn cầu kết hợp nghệ thuật điện ảnh, âm thanh không gian và 3D.',
     description: 'Một hành trình trực quan đầy mê hoặc, kết hợp video tương tác, hiệu ứng ánh sáng động và mô hình 3D tương tác sâu sắc.',
+    coverImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Video WebGL Scrollytelling', 'Audio Spatial Engine', 'Three.js'],
     metrics: { label: 'TỔNG LƯỢT ĐĂNG KÝ RA MẮT', value: '250K+' },
     isFeaturedOnHome: true,
@@ -224,6 +251,11 @@ export const projectsData: Project[] = [
     client: 'ARC Luxury Living',
     brief: 'Nền tảng thực tế ảo 3D giới thiệu các căn hộ penthouse cao cấp bậc nhất.',
     description: 'Trải nghiệm tham quan 3D không gian kiến trúc penthouse với mô phỏng ánh sáng tự nhiên theo từng thời điểm trong ngày.',
+    coverImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Three.js', 'Raymarching', 'Bất Động Sản Xa Xỉ'],
     metrics: { label: 'TỶ LỆ KHÁCH HÀNG VIP ĐẶT LỊCH', value: '3.4X' },
     isFeaturedOnHome: false,
@@ -247,6 +279,11 @@ export const projectsData: Project[] = [
     client: 'ORBIT AI Labs',
     brief: 'Trang web thương hiệu tương tác giải thích cách thức hoạt động của mạng nơ-ron AI.',
     description: 'Biểu diễn mạng lưới thần kinh nhân tạo bằng 10,000 điểm sáng vector 3D tương tác với luồng phản hồi tức thì.',
+    coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['GPU Computing', 'WebGL Particles', 'AI Interface'],
     metrics: { label: 'SỐ LƯỢNG HẠT VECTOR ĐỒ HỌA', value: '10,000' },
     isFeaturedOnHome: false,
@@ -270,6 +307,11 @@ export const projectsData: Project[] = [
     client: 'FORM Scandinavian Design',
     brief: 'Cửa hàng trực tuyến phong cách Bắc Âu với công cụ sắp đặt nội thất 3D vào phòng.',
     description: 'Nền tảng mua sắm đồ nội thất tối giản với tính năng xem kích thước thật và cấu hình chất liệu gỗ tự nhiên.',
+    coverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Headless Shopify', '3D Configurator', 'Nordic Aesthetics'],
     metrics: { label: 'TỶ LỆ GIẢM ĐỔI TRẢ HÀNG', value: '-42%' },
     isFeaturedOnHome: false,
@@ -293,6 +335,11 @@ export const projectsData: Project[] = [
     client: 'NEXUS Cloud Infrastructure',
     brief: 'Bộ công cụ giám sát máy chủ và trung tâm dữ liệu quy mô doanh nghiệp.',
     description: 'Hệ thống bảng điều khiển trực quan hóa cụm máy chủ toàn cầu với thời gian cập nhật microsecond và cảnh báo thông minh.',
+    coverImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Enterprise Design System', 'React', 'Data Visualization'],
     metrics: { label: 'ĐỘ TRỄ HIỂN THỊ DỮ LIỆU', value: '< 10MS' },
     isFeaturedOnHome: false,
@@ -316,6 +363,11 @@ export const projectsData: Project[] = [
     client: 'VEIL Digital Arts Foundation',
     brief: 'Không gian triển lãm nghệ thuật số tương tác với thuật toán âm thanh và hạt ánh sáng.',
     description: 'Một tác phẩm nghệ thuật kỹ thuật số sống động, thay đổi hình dạng và âm điệu theo thời tiết và chuyển động của người xem.',
+    coverImage: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=85',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+    ],
     tags: ['Generative Art', 'GLSL Custom Shaders', 'Web Audio API'],
     metrics: { label: 'TÁC PHẨM ĐỘC BẢN ĐÃ TẠO', value: '50,000+' },
     isFeaturedOnHome: false,

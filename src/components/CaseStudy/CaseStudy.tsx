@@ -9,6 +9,7 @@ const caseStudies = [
     type: 'CONCEPT PROJECT',
     industry: 'Ô tô',
     style: '3D / WebGL / Cinematic',
+    image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85',
     context: 'Thiết kế trải nghiệm cấu hình 3D cho mẫu xe thể thao thuần điện, cho phép khách hàng tương tác trực tiếp với mô hình xe trên trình duyệt.',
     problem: 'Hiển thị mô hình xe 3D với vật liệu phản xạ chân thực trên các thiết bị có cấu hình trung bình mà vẫn duy trì 60 FPS.',
     solution: 'Xây dựng pipeline tối ưu hóa hình học đa tầng (LOD), kết hợp HDR environment mapping và custom GLSL shaders cho bề mặt sơn.',
@@ -23,6 +24,7 @@ const caseStudies = [
     type: 'CONCEPT PROJECT',
     industry: 'Thời trang',
     style: 'E-commerce / Art Direction',
+    image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85',
     context: 'Nền tảng thương mại điện tử cao cấp kết hợp trải nghiệm lookbook nghệ thuật với hệ thống mua hàng không độ trễ.',
     problem: 'Cân bằng giữa hình ảnh lookbook chất lượng siêu cao và tốc độ tải trang tức thì để bảo toàn trải nghiệm mua sắm.',
     solution: 'Kiến trúc Headless Commerce kết hợp Edge CDN và hiệu ứng chuyển cảnh mềm mại giữa lookbook nghệ thuật và giỏ hàng.',
@@ -37,6 +39,7 @@ const caseStudies = [
     type: 'CONCEPT PROJECT',
     industry: 'Fintech',
     style: 'Digital Product / Data',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
     context: 'Hệ thống thiết kế và giao diện bảng điều khiển quản trị tài chính với luồng dữ liệu thời gian thực.',
     problem: 'Trực quan hóa lượng dữ liệu khổng lồ theo thời gian thực mà không gây quá tải thị giác hay giảm hiệu năng.',
     solution: 'Design System với hơn 400 components, áp dụng canvas rendering cho biểu đồ và phân luồng trạng thái dữ liệu.',
@@ -143,6 +146,38 @@ export const CaseStudy: React.FC = () => {
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#888888' }}>
                   {cs.industry} — {cs.style}
                 </span>
+              </div>
+
+              {/* Cover Banner */}
+              <div
+                style={{
+                  width: '100%',
+                  height: 'clamp(180px, 25vw, 280px)',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  marginBottom: '2rem',
+                  position: 'relative',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                }}
+              >
+                <img
+                  src={cs.image}
+                  alt={cs.name}
+                  loading="lazy"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
+                />
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(to top, rgba(10, 10, 12, 0.8) 0%, transparent 60%)',
+                  }}
+                />
               </div>
 
               {/* Content Grid */}
