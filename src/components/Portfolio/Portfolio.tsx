@@ -67,7 +67,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
     >
       <div className="stark-container">
         
-        {/* Section Header — Clip reveal */}
+        {/* Section Header — Word-by-word stagger reveal (unique to Portfolio) */}
         <div
           ref={headerRef}
           style={{
@@ -82,7 +82,6 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
         >
           <div>
             <h2
-              className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 5vw, 4.2rem)',
@@ -93,9 +92,32 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
                 textTransform: 'uppercase',
               }}
             >
-              DỰ ÁN ĐÃ TRIỂN KHAI
+              {['DỰ', 'ÁN', 'ĐÃ', 'TRIỂN', 'KHAI'].map((word, i) => (
+                <span
+                  key={word}
+                  style={{
+                    display: 'inline-block',
+                    opacity: isHeaderInView ? 1 : 0,
+                    transform: isHeaderInView ? 'translateY(0)' : 'translateY(100%)',
+                    transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.05 + i * 0.07}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.05 + i * 0.07}s`,
+                    marginRight: '0.3em',
+                  }}
+                >{word}</span>
+              ))}
               <br />
-              <span style={{ color: 'var(--color-accent)' }}>& KHO GIAO DIỆN ĐỘC BẢN.</span>
+              {['&', 'KHO', 'GIAO', 'DIỆN', 'ĐỘC', 'BẢN.'].map((word, i) => (
+                <span
+                  key={word}
+                  style={{
+                    display: 'inline-block',
+                    color: word === '&' ? '#141416' : 'var(--color-accent)',
+                    opacity: isHeaderInView ? 1 : 0,
+                    transform: isHeaderInView ? 'translateY(0)' : 'translateY(100%)',
+                    transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.4 + i * 0.07}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.4 + i * 0.07}s`,
+                    marginRight: '0.3em',
+                  }}
+                >{word}</span>
+              ))}
             </h2>
           </div>
 
@@ -235,7 +257,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
           <div
             style={{
               backgroundColor: '#FFFFFF',
-              borderRadius: '20px',
+              borderRadius: '10px',
               padding: '4rem 2rem',
               textAlign: 'center',
               border: '1px solid rgba(20, 20, 22, 0.08)',
@@ -271,8 +293,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
                   key={project.id}
                   style={{
                     opacity: isGridInView ? 1 : 0,
-                    transform: isGridInView ? 'scale(1) translateY(0)' : 'scale(0.92) translateY(25px)',
-                    transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.08 + idx * 0.07}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.08 + idx * 0.07}s`,
+                    transform: isGridInView ? 'translateY(0)' : 'translateY(50px)',
+                    transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.06 + (idx % 3) * 0.12 + Math.floor(idx / 3) * 0.08}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.06 + (idx % 3) * 0.12 + Math.floor(idx / 3) * 0.08}s`,
+                    gridColumn: idx === 0 ? 'span 2' : 'span 1',
                   }}
                 >
                   <ProjectCard

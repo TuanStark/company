@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useScrambleText } from '../../hooks/useScrollReveal';
 
 const products = [
   'WEBSITE THƯƠNG HIỆU',
@@ -12,11 +13,20 @@ const products = [
   '3D / WEBGL',
 ];
 
+// Marquee items (duplicated for seamless loop)
+const marqueeItems = [
+  'THIẾT KẾ', 'LẬP TRÌNH', 'CHIẾN LƯỢC', 'SÁNG TẠO', 'TƯƠNG TÁC',
+  'HIỆU NĂNG', 'THƯƠNG HIỆU', 'TRẢI NGHIỆM', 'CHUYỂN ĐỔI', 'CÔNG NGHỆ',
+];
+
 export const Products: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const tagsRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.3 });
   const isTagsInView = useInView(tagsRef, { amount: 0.3 });
+
+  // Scramble text decode for heading (unique to Positioning)
+  const scramble = useScrambleText('KHÔNG CHỈ LÀ MỘT WEBSITE.', { duration: 900 });
 
   return (
     <section
@@ -38,10 +48,10 @@ export const Products: React.FC = () => {
             alignItems: 'start',
           }}
         >
-          {/* Left: Heading — Clip reveal */}
+          {/* Left: Heading — Scramble decode (unique to Positioning) */}
           <div>
             <h2
-              className={`clip-reveal${isInView ? ' is-visible' : ''}`}
+              ref={scramble.ref as React.RefObject<HTMLHeadingElement>}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
@@ -50,11 +60,14 @@ export const Products: React.FC = () => {
                 lineHeight: 1.05,
                 color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
+                fontVariantNumeric: 'tabular-nums',
               }}
             >
-              KHÔNG CHỈ LÀ
+              {scramble.displayText.split('WEBSITE.')[0]}
               <br />
-              <span style={{ color: 'var(--color-accent)' }}>MỘT WEBSITE.</span>
+              <span style={{ color: 'var(--color-accent)' }}>
+                {scramble.displayText.includes('WEBSITE.') ? 'MỘT WEBSITE.' : scramble.displayText.slice(scramble.displayText.length - 12)}
+              </span>
             </h2>
           </div>
 
@@ -76,7 +89,7 @@ export const Products: React.FC = () => {
               tạo ra những sản phẩm số vừa đẹp, vừa có mục đích.
             </p>
 
-            {/* Product Tags — Staggered scale entrance */}
+            {/* Product Tags — Elastic spring hover (unique to Positioning) */}
             <div
               ref={tagsRef}
               style={{
@@ -94,7 +107,7 @@ export const Products: React.FC = () => {
                     fontFamily: 'var(--font-display)',
                     fontSize: '0.85rem',
                     padding: '10px 20px',
-                    borderRadius: '100px',
+                    borderRadius: '6px',
                     backgroundColor: 'var(--color-card)',
                     border: '1px solid var(--color-border)',
                     color: 'var(--color-text-main)',
@@ -103,12 +116,14 @@ export const Products: React.FC = () => {
                     cursor: 'default',
                     opacity: isTagsInView ? 1 : 0,
                     transform: isTagsInView ? 'scale(1)' : 'scale(0.85)',
-                    transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.05}s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.1 + idx * 0.05}s, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease`,
+                    transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.05}s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.1 + idx * 0.05}s`,
                   }}
                   whileHover={{
+                    scale: 1.08,
                     backgroundColor: 'var(--color-text-main)',
                     color: 'var(--color-bg)',
                     borderColor: 'var(--color-text-main)',
+                    transition: { type: 'spring', stiffness: 400, damping: 15 },
                   }}
                 >
                   {product}
@@ -116,6 +131,38 @@ export const Products: React.FC = () => {
               ))}
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Infinite Marquee Ribbon — unique visual separator (unique to Positioning) */}
+      <div
+        style={{
+          marginTop: 'clamp(3rem, 5vw, 4.5rem)',
+          overflow: 'hidden',
+          borderTop: '1px solid var(--color-border)',
+          borderBottom: '1px solid var(--color-border)',
+          padding: '0.75rem 0',
+        }}
+      >
+        <div className="marquee-track">
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <span
+              key={`${item}-${idx}`}
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                color: 'var(--color-text-subtle)',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                padding: '0 2rem',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {item}
+              <span style={{ color: 'var(--color-accent)', margin: '0 0 0 2rem' }}>+</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

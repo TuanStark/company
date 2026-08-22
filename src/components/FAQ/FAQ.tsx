@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { sound } from '../../utils/sound';
 
@@ -44,6 +44,8 @@ const faqData = [
 
 export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const isListInView = useInView(listRef, { amount: 0.1 });
 
   const toggleFAQ = (index: number) => {
     sound.playClick();
@@ -88,8 +90,8 @@ export const FAQ: React.FC = () => {
             </h2>
           </div>
 
-          {/* Right: Accordion */}
-          <div>
+          {/* Right: Accordion — slide-in from right + numbering (unique to FAQ) */}
+          <div ref={listRef}>
             {faqData.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
@@ -97,8 +99,25 @@ export const FAQ: React.FC = () => {
                   key={idx}
                   style={{
                     borderBottom: '1px solid var(--color-border)',
+                    position: 'relative',
+                    opacity: isListInView ? 1 : 0,
+                    transform: isListInView ? 'translateX(0)' : 'translateX(40px)',
+                    transition: `opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.05 + idx * 0.04}s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.05 + idx * 0.04}s`,
                   }}
                 >
+                  {/* Left accent bar — unique to FAQ */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: '-1px',
+                      top: isOpen ? '10%' : '50%',
+                      width: '3px',
+                      height: isOpen ? '80%' : '0%',
+                      backgroundColor: 'var(--color-accent)',
+                      borderRadius: '2px',
+                      transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                  />
                   <button
                     onClick={() => toggleFAQ(idx)}
                     className="interactive"
@@ -109,6 +128,7 @@ export const FAQ: React.FC = () => {
                       alignItems: 'center',
                       gap: '1rem',
                       padding: 'clamp(1.25rem, 2vw, 1.5rem) 0',
+                      paddingLeft: '10px',
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
@@ -117,12 +137,25 @@ export const FAQ: React.FC = () => {
                   >
                     <span
                       style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.65rem',
+                        color: isOpen ? 'var(--color-accent)' : 'var(--color-text-subtle)',
+                        fontWeight: 700,
+                        minWidth: '24px',
+                        transition: 'color 0.3s ease',
+                      }}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span
+                      style={{
                         fontFamily: 'var(--font-body)',
                         fontSize: 'clamp(0.9rem, 1.2vw, 1.05rem)',
                         fontWeight: 600,
                         color: isOpen ? 'var(--color-accent)' : 'var(--color-text-main)',
                         transition: 'color 0.3s ease',
                         lineHeight: 1.4,
+                        flex: 1,
                       }}
                     >
                       {item.q}

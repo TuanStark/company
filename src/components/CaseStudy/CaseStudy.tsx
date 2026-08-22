@@ -64,10 +64,9 @@ export const CaseStudy: React.FC = () => {
       }}
     >
       <div className="stark-container">
-        {/* Header — Clip reveal */}
+        {/* Header — Character-split mosaic (unique to CaseStudy) */}
         <div ref={headerRef} style={{ marginBottom: 'clamp(3rem, 5vw, 4.5rem)' }}>
           <h2
-            className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
@@ -78,9 +77,32 @@ export const CaseStudy: React.FC = () => {
               textTransform: 'uppercase',
             }}
           >
-            CHÚNG TÔI GIẢI QUYẾT
+            {'CHÚNG TÔI GIẢI QUYẾT'.split('').map((char, i) => (
+              <span
+                key={`l1-${i}`}
+                style={{
+                  display: 'inline-block',
+                  opacity: isHeaderInView ? 1 : 0,
+                  transform: isHeaderInView ? 'rotate(0deg) translateY(0)' : `rotate(${(i % 2 === 0 ? -1 : 1) * 6}deg) translateY(20px)`,
+                  transition: `opacity 0.4s ease ${0.02 + i * 0.02}s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.02 + i * 0.02}s`,
+                  minWidth: char === ' ' ? '0.3em' : undefined,
+                }}
+              >{char}</span>
+            ))}
             <br />
-            <span style={{ color: 'var(--color-accent)' }}>BÀI TOÁN KỸ THUẬT & TRẢI NGHIỆM.</span>
+            {'BÀI TOÁN KỸ THUẬT & TRẢI NGHIỆM.'.split('').map((char, i) => (
+              <span
+                key={`l2-${i}`}
+                style={{
+                  display: 'inline-block',
+                  color: 'var(--color-accent)',
+                  opacity: isHeaderInView ? 1 : 0,
+                  transform: isHeaderInView ? 'rotate(0deg) translateY(0)' : `rotate(${(i % 2 === 0 ? 1 : -1) * 5}deg) translateY(15px)`,
+                  transition: `opacity 0.4s ease ${0.4 + i * 0.015}s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.4 + i * 0.015}s`,
+                  minWidth: char === ' ' ? '0.3em' : undefined,
+                }}
+              >{char}</span>
+            ))}
           </h2>
         </div>
 

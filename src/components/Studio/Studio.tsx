@@ -3,157 +3,186 @@ import { useInView } from 'framer-motion';
 
 const values = [
   {
-    title: 'THIẾT KẾ CÓ LÝ DO',
-    desc: 'Mọi quyết định thị giác đều tồn tại vì một mục đích nhận thức cụ thể. Chúng tôi loại bỏ hoàn toàn các chi tiết trang trí thừa thãi.',
+    title: 'THIẾT KẾ CÓ MỤC ĐÍCH',
+    desc: 'Mọi quyết định thiết kế phải trả lời được câu hỏi "Tại sao?". Không pixel nào được phép tồn tại mà thiếu lý do.',
+    number: '01',
   },
   {
-    title: 'CODE LÀ CHẤT LIỆU',
-    desc: 'Chúng tôi coi mã nguồn như một chất liệu chế tác — uốn nắn từng đường cong, ánh sáng và chuyển động với sự tỉ mỉ của người thợ thủ công.',
+    title: 'CHẤT LƯỢNG LÀ TIÊU CHUẨN',
+    desc: 'Chúng tôi không phân biệt dự án lớn hay nhỏ — mỗi sản phẩm đều được chăm chút với cùng một mức kỹ lưỡng.',
+    number: '02',
   },
   {
-    title: 'TRƯỜNG TỒN HƠN TRÀO LƯU',
-    desc: 'Chúng tôi ưu tiên bố cục bền vững và tỷ lệ kiến trúc chắc chắn thay vì chạy theo những trào lưu hình ảnh nhất thời.',
+    title: 'CÔNG NGHỆ PHỤC VỤ CON NGƯỜI',
+    desc: 'Công nghệ không phải để khoe — mà để tạo ra trải nghiệm mượt mà, nhanh chóng và dễ sử dụng cho người dùng cuối.',
+    number: '03',
   },
   {
-    title: 'MINH BẠCH TOÀN PHẦN',
-    desc: 'Khách hàng luôn nắm rõ tiến độ, chất lượng và chi phí ở mọi giai đoạn. Không có bất ngờ ngoài ý muốn.',
+    title: 'MINH BẠCH TUYỆT ĐỐI',
+    desc: 'Từ quy trình, timeline đến budget — mọi thứ được truyền đạt rõ ràng. Không phí ẩn, không lời hứa suông.',
+    number: '04',
   },
   {
-    title: 'SỞ HỮU 100%',
-    desc: 'Khách hàng nhận toàn bộ mã nguồn, tài liệu thiết kế và hướng dẫn bàn giao chi tiết sau khi dự án hoàn thành.',
+    title: 'KHÔNG BAO GIỜ DỪNG HỌC',
+    desc: 'Ngành công nghệ thay đổi hàng tuần. Đội ngũ chúng tôi dành 20% thời gian để nghiên cứu, thử nghiệm và nâng cao kỹ năng.',
+    number: '05',
   },
 ];
 
 export const Studio: React.FC = () => {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isHeaderInView = useInView(headerRef, { amount: 0.3 });
-  const isGridInView = useInView(gridRef, { amount: 0.1 });
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.15 });
 
   return (
     <section
       id="studio"
+      ref={sectionRef}
       style={{
         paddingTop: 'var(--section-py)',
         paddingBottom: 'var(--section-py)',
-        backgroundColor: 'var(--color-bg)',
-        borderTop: '1px solid var(--color-border)',
+        backgroundColor: 'var(--color-dark)',
+        color: '#F4F3EF',
+        borderTop: '1px solid var(--color-border-dark)',
+        position: 'relative',
       }}
     >
       <div className="stark-container">
-        {/* Header — Clip reveal heading + blur dissolve description */}
-        <div
-          ref={headerRef}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '2.5rem',
-            alignItems: 'start',
-            marginBottom: 'clamp(3rem, 5vw, 4.5rem)',
-          }}
-        >
-          <div>
-            <h2
-              className={`clip-reveal${isHeaderInView ? ' is-visible' : ''}`}
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2.2rem, 4.5vw, 4rem)',
-                fontWeight: 800,
-                letterSpacing: '-0.03em',
-                lineHeight: 1.05,
-                color: 'var(--color-text-main)',
-                textTransform: 'uppercase',
-              }}
-            >
-              THIẾT KẾ VỚI MỤC ĐÍCH.
-              <br />
-              <span style={{ color: 'var(--color-accent)' }}>CÔNG NGHỆ VỚI LÝ DO.</span>
-            </h2>
-          </div>
-
-          <div
+        {/* Heading — Stroke → Fill transition (unique to this section) */}
+        <div style={{ marginBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+          <style>{`
+            .studio-heading-stroke {
+              -webkit-text-stroke: ${isInView ? '0px' : '1.5px'} #F4F3EF;
+              -webkit-text-fill-color: ${isInView ? '#F4F3EF' : 'transparent'};
+              transition: -webkit-text-stroke 0.8s ease 0.2s, -webkit-text-fill-color 0.8s ease 0.2s;
+            }
+          `}</style>
+          <h2
+            className="studio-heading-stroke"
             style={{
-              opacity: isHeaderInView ? 1 : 0,
-              filter: isHeaderInView ? 'blur(0px)' : 'blur(6px)',
-              transform: isHeaderInView ? 'translateY(0)' : 'translateY(15px)',
-              transition: 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(2.2rem, 5vw, 4.5rem)',
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.05,
+              textTransform: 'uppercase',
+              opacity: isInView ? 1 : 0,
+              transform: isInView ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
           >
-            <p
-              style={{
-                fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
-                color: 'var(--color-text-main)',
-                lineHeight: 1.65,
-                fontWeight: 500,
-                marginBottom: '1rem',
-              }}
-            >
-              S.T.A.R.K là studio thiết kế số và phát triển sáng tạo độc lập, chuyên
-              kiến tạo những trải nghiệm số nơi chiến lược, mỹ học thị giác và kỹ
-              thuật công nghệ hòa làm một.
-            </p>
-            <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9375rem', lineHeight: 1.65 }}>
-              Chúng tôi tin rằng những trải nghiệm số mạnh mẽ nhất chỉ xuất hiện khi
-              mọi quyết định thiết kế đều dựa trên lý do xác đáng và quá trình thực
-              thi kỹ thuật gắn liền với mục tiêu thương mại rõ ràng.
-            </p>
-          </div>
+            TRIẾT LÝ
+            <br />
+            <span style={{ color: 'var(--color-accent)' }}>CỦA STUDIO.</span>
+          </h2>
         </div>
 
-        {/* Values Grid — 3D perspective entrance */}
-        <div
-          ref={gridRef}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '1.25rem',
-          }}
-        >
-          {values.map((v, idx) => (
+        {/* Values — Full-width stacked rows with curtain reveal (unique to this section) */}
+        <div>
+          {values.map((value, idx) => (
             <div
-              key={v.title}
+              key={value.number}
               style={{
-                backgroundColor: 'var(--color-card)',
-                borderRadius: '20px',
-                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                border: '1px solid var(--color-border)',
-                opacity: isGridInView ? 1 : 0,
-                transform: isGridInView
-                  ? 'perspective(1000px) rotateY(0deg) translateZ(0)'
-                  : 'perspective(1000px) rotateY(5deg) translateZ(-20px)',
-                transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.08}s, border-color 0.3s ease`,
-              }}
-              onMouseOver={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--color-accent)';
-              }}
-              onMouseOut={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(20, 20, 22, 0.08)';
+                borderTop: idx === 0 ? '1px solid rgba(244, 243, 239, 0.08)' : 'none',
+                borderBottom: '1px solid rgba(244, 243, 239, 0.08)',
+                position: 'relative',
+                overflow: 'hidden',
               }}
             >
-              <span
+              {/* Curtain wipe overlay — accent bar slides right to reveal */}
+              <div
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.7rem',
-                  color: 'var(--color-accent)',
-                  fontWeight: 700,
+                  position: 'absolute',
+                  inset: 0,
+                  backgroundColor: 'var(--color-accent)',
+                  transformOrigin: 'right',
+                  transform: isInView ? 'scaleX(0)' : 'scaleX(1)',
+                  transition: `transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.1}s`,
+                  zIndex: 2,
+                }}
+              />
+
+              {/* Content row */}
+              <div
+                className="interactive"
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'auto 1fr auto',
+                  alignItems: 'center',
+                  gap: 'clamp(1.25rem, 3vw, 2.5rem)',
+                  padding: 'clamp(1.25rem, 2.5vw, 1.75rem) 0',
+                  opacity: isInView ? 1 : 0,
+                  transition: `opacity 0.5s ease ${0.3 + idx * 0.1}s`,
+                  cursor: 'default',
+                }}
+                onMouseOver={(e) => {
+                  const title = e.currentTarget.querySelector('.studio-val-title') as HTMLElement;
+                  const desc = e.currentTarget.querySelector('.studio-val-desc') as HTMLElement;
+                  if (title) title.style.transform = 'translateX(-4px)';
+                  if (desc) desc.style.transform = 'translateX(4px)';
+                }}
+                onMouseOut={(e) => {
+                  const title = e.currentTarget.querySelector('.studio-val-title') as HTMLElement;
+                  const desc = e.currentTarget.querySelector('.studio-val-desc') as HTMLElement;
+                  if (title) title.style.transform = 'translateX(0)';
+                  if (desc) desc.style.transform = 'translateX(0)';
                 }}
               >
-                0{idx + 1}
-              </span>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.15rem',
-                  fontWeight: 700,
-                  margin: '0.75rem 0',
-                  color: 'var(--color-text-main)',
-                }}
-              >
-                {v.title}
-              </h3>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                {v.desc}
-              </p>
+                {/* Number */}
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.7rem',
+                    color: '#64748B',
+                    fontWeight: 600,
+                    minWidth: '28px',
+                  }}
+                >
+                  {value.number}
+                </span>
+
+                {/* Title + Description — parallax depth on hover */}
+                <div>
+                  <h3
+                    className="studio-val-title"
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 'clamp(1.1rem, 2vw, 1.4rem)',
+                      fontWeight: 700,
+                      letterSpacing: '-0.02em',
+                      color: '#F4F3EF',
+                      marginBottom: '0.35rem',
+                      transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease',
+                    }}
+                  >
+                    {value.title}
+                  </h3>
+                  <p
+                    className="studio-val-desc"
+                    style={{
+                      fontSize: '0.85rem',
+                      color: '#94A3B8',
+                      lineHeight: 1.55,
+                      margin: 0,
+                      maxWidth: '600px',
+                      transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                  >
+                    {value.desc}
+                  </p>
+                </div>
+
+                {/* Accent dot */}
+                <div
+                  style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    backgroundColor: 'var(--color-accent)',
+                    opacity: 0.5,
+                    flexShrink: 0,
+                  }}
+                />
+              </div>
             </div>
           ))}
         </div>

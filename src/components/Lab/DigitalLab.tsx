@@ -1,14 +1,25 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { labExperimentsData, LabExperiment } from '../../data/labExperiments';
 import { LabExperimentCard } from './LabExperimentCard';
 import { LabSandboxModal } from './LabSandboxModal';
 
 export const DigitalLab: React.FC = () => {
   const [activeExperiment, setActiveExperiment] = useState<LabExperiment | null>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { amount: 0.15 });
+  const [hasGlitched, setHasGlitched] = useState(false);
+
+  // Trigger glitch once
+  if (isInView && !hasGlitched) {
+    setHasGlitched(true);
+  }
 
   return (
     <section
       id="lab"
+      ref={sectionRef}
+      className="scanline-overlay"
       style={{
         paddingTop: 'clamp(6rem, 12vh, 9rem)',
         paddingBottom: 'clamp(6rem, 12vh, 9rem)',
@@ -17,9 +28,9 @@ export const DigitalLab: React.FC = () => {
         borderTop: '1px solid rgba(17, 17, 17, 0.08)',
       }}
     >
-      <div className="stark-container">
+      <div className="stark-container" style={{ position: 'relative', zIndex: 2 }}>
         
-        {/* Section Header */}
+        {/* Section Header — Glitch RGB text (unique to DigitalLab) */}
         <div
           style={{
             display: 'flex',
@@ -34,6 +45,7 @@ export const DigitalLab: React.FC = () => {
         >
           <div>
             <h2
+              className={hasGlitched ? 'glitch-text' : ''}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2.5rem, 5.5vw, 4.8rem)',
@@ -42,6 +54,9 @@ export const DigitalLab: React.FC = () => {
                 lineHeight: 0.98,
                 color: '#111111',
                 textTransform: 'uppercase',
+                opacity: isInView ? 1 : 0,
+                transform: isInView ? 'translateY(0)' : 'translateY(20px)',
+                transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
               PHÒNG THÍ NGHIỆM
@@ -57,6 +72,9 @@ export const DigitalLab: React.FC = () => {
                 fontSize: '1rem',
                 lineHeight: 1.6,
                 fontWeight: 500,
+                opacity: isInView ? 1 : 0,
+                filter: isInView ? 'blur(0px)' : 'blur(6px)',
+                transition: 'opacity 0.7s ease 0.3s, filter 0.7s ease 0.3s',
               }}
             >
               Sân chơi thực nghiệm nơi chúng tôi khám phá giới hạn của vật lý trình duyệt, shader GLSL, nghệ thuật chữ biến thiên và đồ họa không gian ba chiều.
@@ -64,20 +82,33 @@ export const DigitalLab: React.FC = () => {
           </div>
         </div>
 
-        {/* 4 Experiments Grid */}
+        {/* Experiments Grid — Holographic flip-in entrance (unique to DigitalLab) */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '2rem',
+            perspective: '1200px',
           }}
         >
-          {labExperimentsData.map((exp) => (
-            <LabExperimentCard
+          {labExperimentsData.map((exp, idx) => (
+            <div
               key={exp.id}
-              experiment={exp}
-              onOpenSandbox={(e) => setActiveExperiment(e)}
-            />
+              style={{
+                opacity: isInView ? 1 : 0,
+                transform: isInView
+                  ? 'rotateY(0deg)'
+                  : 'rotateY(90deg)',
+                transformOrigin: idx % 2 === 0 ? 'left center' : 'right center',
+                transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.2 + idx * 0.12}s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${0.2 + idx * 0.12}s`,
+                backfaceVisibility: 'hidden',
+              }}
+            >
+              <LabExperimentCard
+                experiment={exp}
+                onOpenSandbox={(e) => setActiveExperiment(e)}
+              />
+            </div>
           ))}
         </div>
       </div>

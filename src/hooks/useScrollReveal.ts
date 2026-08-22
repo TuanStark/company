@@ -226,3 +226,141 @@ export function useMagneticHover() {
     },
   };
 }
+
+// ─── Phase 1: Rotate reveal for headings (CustomerNeeds) ───
+export function useRotateReveal(options?: { threshold?: number; delay?: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { amount: options?.threshold ?? 0.3 });
+
+  const style = {
+    opacity: isInView ? 1 : 0,
+    transform: isInView ? 'rotate(0deg) translateY(0)' : 'rotate(-2.5deg) translateY(25px)',
+    transformOrigin: 'left bottom',
+    transition: `opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${options?.delay ?? 0}s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) ${options?.delay ?? 0}s`,
+  };
+
+  return { ref, style, isInView };
+}
+
+// ─── Phase 1: Vertical clip reveal for headings (WhyUs) ───
+export function useVerticalClipReveal(options?: { threshold?: number; delay?: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { amount: options?.threshold ?? 0.3 });
+
+  const style = {
+    opacity: isInView ? 1 : 0,
+    transform: isInView ? 'scaleY(1)' : 'scaleY(0)',
+    transformOrigin: 'bottom',
+    filter: isInView ? 'blur(0px)' : 'blur(4px)',
+    transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${options?.delay ?? 0}s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) ${options?.delay ?? 0}s, filter 0.6s ease ${options?.delay ?? 0}s`,
+  };
+
+  return { ref, style, isInView };
+}
+
+// ─── Phase 1: 3D Tilt card following cursor (CustomerNeeds) ───
+export function useTiltCard() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    ref.current.style.transform = `perspective(800px) rotateY(${x * 12}deg) rotateX(${-y * 8}deg) scale(1.02)`;
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (!ref.current) return;
+    ref.current.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) scale(1)';
+  }, []);
+
+  return { ref, handlers: { onMouseMove: handleMouseMove, onMouseLeave: handleMouseLeave } };
+}
+
+// ─── Phase 1: Accordion item state management (WhyUs) ───
+export function useAccordionItem(isOpen: boolean) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      setHeight(isOpen ? contentRef.current.scrollHeight : 0);
+    }
+  }, [isOpen]);
+
+  const contentStyle = {
+    height: `${height}px`,
+    opacity: isOpen ? 1 : 0,
+    overflow: 'hidden' as const,
+    transition: 'height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+  };
+
+  return { contentRef, contentStyle };
+}
+
+// ─── Phase 1: Scramble text decode (Positioning) ───
+export function useScrambleText(text: string, options?: { threshold?: number; duration?: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { amount: options?.threshold ?? 0.3 });
+  const [displayText, setDisplayText] = useState(text);
+  const hasAnimated = useRef(false);
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&';
+  const dur = options?.duration ?? 800;
+
+  useEffect(() => {
+    if (isInView && !hasAnimated.current) {
+      hasAnimated.current = true;
+      const startTime = performance.now();
+      let frameId: number;
+
+      const animate = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / dur, 1);
+        const resolved = Math.floor(progress * text.length);
+
+        const result = text
+          .split('')
+          .map((char, i) => {
+            if (char === ' ' || char === '\n') return char;
+            if (i < resolved) return text[i];
+            return chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join('');
+
+        setDisplayText(result);
+        if (progress < 1) frameId = requestAnimationFrame(animate);
+      };
+
+      frameId = requestAnimationFrame(animate);
+      return () => cancelAnimationFrame(frameId);
+    } else if (!isInView) {
+      hasAnimated.current = false;
+      setDisplayText(text);
+    }
+  }, [isInView, text, dur]);
+
+  return { ref, displayText, isInView };
+}
+
+// ─── Phase 1: Fan-out entrance for stacked cards (CustomerNeeds) ───
+export function useFanOutEntrance(
+  index: number,
+  total: number,
+  isInView: boolean,
+  options?: { baseDelay?: number; staggerDelay?: number }
+) {
+  const { baseDelay = 0.15, staggerDelay = 0.08 } = options ?? {};
+  const delay = baseDelay + index * staggerDelay;
+  const spreadAngle = ((index - (total - 1) / 2) / total) * 8;
+
+  const style = {
+    opacity: isInView ? 1 : 0,
+    transform: isInView
+      ? 'scale(1) rotate(0deg) translateY(0)'
+      : `scale(0.85) rotate(${spreadAngle}deg) translateY(30px)`,
+    transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${delay}s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}s`,
+  };
+
+  return { style };
+}

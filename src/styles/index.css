@@ -249,6 +249,126 @@ body {
   transform: translateY(0);
 }
 
+/* ─── Phase 1-4: Unique Section DNA Animations ─── */
+
+/* Dot grid background pattern (for WhyUs dark section) */
+.dot-grid-bg {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Scanline overlay (for DigitalLab) */
+.scanline-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.012) 2px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Infinite marquee ribbon */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Glitch text effect (for DigitalLab heading) */
+@keyframes glitchShift {
+  0%, 100% { text-shadow: none; }
+  10% { text-shadow: -2px 0 #FF006E, 2px 0 #00D4FF; }
+  20% { text-shadow: 2px 0 #FF006E, -2px 0 #00D4FF; }
+  30% { text-shadow: none; }
+  40% { text-shadow: -1px 0 #FF006E, 1px 0 #00D4FF; clip-path: inset(40% 0 30% 0); }
+  50% { text-shadow: none; clip-path: none; }
+  60% { text-shadow: 1px 0 #FF006E, -1px 0 #00D4FF; }
+  70% { text-shadow: none; }
+}
+
+.glitch-text {
+  animation: glitchShift 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Shimmer border for popular pricing card */
+@keyframes shimmerRotate {
+  0% { --shimmer-angle: 0deg; }
+  100% { --shimmer-angle: 360deg; }
+}
+
+@property --shimmer-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.shimmer-border {
+  border: 2px solid transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: shimmerRotate 3s linear infinite;
+  background-image:
+    linear-gradient(var(--color-card), var(--color-card)),
+    conic-gradient(from var(--shimmer-angle), var(--color-accent), transparent 30%, var(--color-accent) 70%, transparent);
+}
+
+/* Curtain reveal (for Studio values) */
+@keyframes curtainWipe {
+  0% { transform: scaleX(1); transform-origin: left; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* Typewriter cursor blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor::after {
+  content: '|';
+  color: var(--color-accent);
+  font-weight: 300;
+  animation: cursorBlink 0.8s step-end infinite;
+  margin-left: 2px;
+}
+
+/* Accordion expand/collapse */
+.accordion-content {
+  overflow: hidden;
+  transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Progress bar fill animation */
+@keyframes progressFill {
+  0% { width: 0%; }
+}
+
+/* Horizontal scroll container for CaseStudy */
+.horizontal-scroll-snap {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.horizontal-scroll-snap::-webkit-scrollbar { display: none; }
+.horizontal-scroll-snap > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
 /* Accessibility: Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *,

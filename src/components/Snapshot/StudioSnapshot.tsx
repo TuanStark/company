@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useInView } from 'framer-motion';
 import { useCountUp } from '../../hooks/useScrollReveal';
 
@@ -15,6 +15,27 @@ export const StudioSnapshot: React.FC = () => {
     { ref: counter2, value: counter2.value, label: 'LĨNH VỰC NĂNG LỰC' },
     { ref: counter3, value: counter3.value, label: 'NHÓM GIẢI PHÁP' },
   ];
+
+  // Typewriter effect for tagline (unique to Snapshot)
+  const tagline = 'THIẾT KẾ × CÔNG NGHỆ × TRẢI NGHIỆM';
+  const [typedText, setTypedText] = useState('');
+  const [showCursor, setShowCursor] = useState(false);
+
+  useEffect(() => {
+    if (!isInView) {
+      setTypedText('');
+      setShowCursor(false);
+      return;
+    }
+    setShowCursor(true);
+    let i = 0;
+    const timer = setInterval(() => {
+      i++;
+      setTypedText(tagline.slice(0, i));
+      if (i >= tagline.length) clearInterval(timer);
+    }, 40);
+    return () => clearInterval(timer);
+  }, [isInView]);
 
   return (
     <section
@@ -100,7 +121,7 @@ export const StudioSnapshot: React.FC = () => {
             }}
           />
           <span
-            className={`clip-reveal-center${isInView ? ' is-visible' : ''}`}
+            className={showCursor ? 'typewriter-cursor' : ''}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(0.85rem, 1.4vw, 1.1rem)',
@@ -108,10 +129,9 @@ export const StudioSnapshot: React.FC = () => {
               letterSpacing: '0.2em',
               color: 'var(--color-text-muted)',
               textTransform: 'uppercase',
-              transitionDelay: '0.5s',
             }}
           >
-            THIẾT KẾ × CÔNG NGHỆ × TRẢI NGHIỆM
+            {typedText}
           </span>
         </div>
       </div>

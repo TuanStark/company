@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, PhoneCall, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight, PhoneCall } from 'lucide-react';
 import { MenuOverlay } from './MenuOverlay';
 import { sound } from '../../utils/sound';
 
@@ -229,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
                     box-shadow: 0 6px 18px rgba(49, 92, 255, 0.35) !important;
                   }
                 `}</style>
-                <Sparkles size={13} color="#FFD700" />
+                <ArrowUpRight size={13} />
                 <span>BÁO GIÁ & TƯ VẤN</span>
                 <ArrowUpRight size={14} />
               </button>
