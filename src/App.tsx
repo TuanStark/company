@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navigation/Navbar';
 import { Hero } from './components/Hero/Hero';
@@ -18,11 +18,8 @@ import { DigitalLab } from './components/Lab/DigitalLab';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 import { CustomCursor } from './components/Cursor/CustomCursor';
-import { ProjectInquiryModal } from './components/Contact/ProjectInquiryModal';
 
 export const App: React.FC = () => {
-  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-
   useEffect(() => {
     // Initialize Lenis smooth scroll for weighted, cinematic feel
     const lenis = new Lenis({
@@ -59,22 +56,19 @@ export const App: React.FC = () => {
       <CustomCursor />
 
       {/* Navigation */}
-      <Navbar onOpenInquiry={() => setIsInquiryOpen(true)} />
+      <Navbar />
 
       {/* 6-Act Cinematic Business Flow */}
       <main>
         {/* ACT 1: HOOK & AUTHORITY */}
         <section id="act-1-hook">
-          <Hero
-            onExploreWork={handleExploreWork}
-            onOpenInquiry={() => setIsInquiryOpen(true)}
-          />
+          <Hero onExploreWork={handleExploreWork} />
           <StudioSnapshot />
         </section>
 
         {/* ACT 2: THE PROOF */}
         <section id="act-2-proof">
-          <Portfolio onOpenInquiry={() => setIsInquiryOpen(true)} />
+          <Portfolio />
           <CaseStudy />
         </section>
 
@@ -102,18 +96,12 @@ export const App: React.FC = () => {
         {/* ACT 6: OBJECTION & CLOSE */}
         <section id="act-6-close">
           <FAQ />
-          <Contact onOpenInquiry={() => setIsInquiryOpen(true)} />
+          <Contact />
         </section>
       </main>
 
       {/* Footer */}
       <Footer />
-
-      {/* Project Inquiry Modal */}
-      <ProjectInquiryModal
-        isOpen={isInquiryOpen}
-        onClose={() => setIsInquiryOpen(false)}
-      />
     </div>
   );
 };

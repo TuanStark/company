@@ -5,7 +5,7 @@ import { enterprisePillars, industrySolutionsData, EnterprisePillar } from '../.
 import { sound } from '../../utils/sound';
 
 interface EnterpriseSolutionsProps {
-  onOpenInquiry: () => void;
+  onOpenInquiry?: () => void;
 }
 
 export const EnterpriseSolutions: React.FC<EnterpriseSolutionsProps> = ({ onOpenInquiry }) => {
@@ -308,13 +308,14 @@ export const EnterpriseSolutions: React.FC<EnterpriseSolutionsProps> = ({ onOpen
                 <button
                   onClick={() => {
                     sound.playClick();
-                    onOpenInquiry();
+                    if (onOpenInquiry) onOpenInquiry();
+                    else window.open('https://zalo.me/0845663357', '_blank');
                   }}
                   className="btn-primary interactive"
-                  data-cursor="TƯ VẤN"
+                  data-cursor="NHẮN ZALO"
                   style={{ width: '100%' }}
                 >
-                  <span>NHẬN TƯ VẤN GIẢI PHÁP CHO DOANH NGHIỆP</span>
+                  <span>NHẬN TƯ VẤN GIẢI PHÁP QUA ZALO</span>
                   <ArrowUpRight size={16} />
                 </button>
               </motion.div>

@@ -54,8 +54,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     if (onInquireProject) {
       onInquireProject(project);
     } else {
-      const el = document.getElementById('contact');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      window.open('https://zalo.me/0845663357', '_blank');
     }
   };
 
@@ -324,6 +323,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <button
             onClick={handleInquire}
             className="interactive"
+            data-cursor="NHẮN ZALO"
             style={{
               background: isHovered ? '#141416' : '#F3F3EF',
               border: '1px solid rgba(20, 20, 22, 0.08)',
@@ -341,7 +341,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             }}
           >
             <Sparkles size={12} color={isHovered ? '#FFD700' : 'var(--color-accent)'} />
-            <span>Tư vấn mẫu này</span>
+            <span>Tư vấn qua Zalo</span>
             <ArrowUpRight size={13} />
           </button>
         </div>

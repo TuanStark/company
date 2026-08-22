@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { sound } from '../../utils/sound';
 
 interface MenuOverlayProps {
@@ -325,7 +325,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNav
                 </div>
               </div>
 
-              {/* Direct Inquiries */}
+              {/* Direct Inquiries / Zalo Consultation */}
               <div>
                 <span
                   style={{
@@ -337,26 +337,29 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNav
                     marginBottom: '0.75rem',
                   }}
                 >
-                  LIÊN HỆ TRỰC TIẾP
+                  TƯ VẤN TRỰC TIẾP QUA ZALO
                 </span>
                 <a
-                  href="mailto:hello@stark.digital"
+                  href="https://zalo.me/0845663357"
+                  target="_blank"
+                  rel="noreferrer"
                   className="interactive"
-                  data-cursor="GỬI EMAIL"
+                  data-cursor="NHẮN ZALO"
                   style={{
                     color: '#F3F3EF',
-                    fontSize: '1.2rem',
+                    fontSize: '1.15rem',
                     fontWeight: 600,
                     textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '6px',
+                    gap: '8px',
                     transition: 'color 0.2s ease',
                   }}
                   onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = '#2457FF')}
                   onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#F3F3EF')}
                 >
-                  hello@stark.digital
+                  <MessageCircle size={20} color="#2457FF" />
+                  <span>Nhắn Zalo: 0845.663.357</span>
                   <ArrowUpRight size={18} />
                 </a>
               </div>

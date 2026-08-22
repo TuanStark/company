@@ -1,14 +1,10 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { sound } from '../../utils/sound';
 import { useMagneticHover } from '../../hooks/useScrollReveal';
 
-interface ContactProps {
-  onOpenInquiry: () => void;
-}
-
-export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
+export const Contact: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.2 });
   const magnetic = useMagneticHover();
@@ -124,35 +120,41 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
             }}
           />
 
-          <motion.button
-            ref={magnetic.ref as React.RefObject<HTMLButtonElement>}
-            onClick={() => {
-              sound.playClick();
-              onOpenInquiry();
-            }}
+          <motion.a
+            ref={magnetic.ref as React.RefObject<HTMLAnchorElement>}
+            href="https://zalo.me/0845663357"
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => sound.playClick()}
             className="btn-primary interactive"
-            data-cursor="BẮT ĐẦU"
+            data-cursor="NHẮN ZALO"
             style={{
               backgroundColor: 'var(--color-accent)',
               color: '#FFFFFF',
               padding: '16px 36px',
               fontSize: '0.875rem',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
               x: magnetic.magneticStyle.x,
               y: magnetic.magneticStyle.y,
             }}
             {...magnetic.handlers}
           >
-            <span>BẮT ĐẦU DỰ ÁN</span>
+            <span>BẮT ĐẦU DỰ ÁN QUA ZALO</span>
             <ArrowUpRight size={18} />
-          </motion.button>
+          </motion.a>
 
           <a
-            href="mailto:hello@stark.digital"
+            href="https://zalo.me/0845663357"
+            target="_blank"
+            rel="noreferrer"
             className="interactive"
-            data-cursor="GỬI EMAIL"
+            data-cursor="NHẮN ZALO"
             style={{
               color: '#F3F3EF',
-              fontSize: 'clamp(1.1rem, 2vw, 1.5rem)',
+              fontSize: 'clamp(1.1rem, 2vw, 1.45rem)',
               fontWeight: 600,
               textDecoration: 'none',
               display: 'inline-flex',
@@ -163,8 +165,8 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
             onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
             onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#F3F3EF')}
           >
-            <Mail size={22} color="var(--color-accent)" />
-            <span>hello@stark.digital</span>
+            <MessageCircle size={22} color="var(--color-accent)" />
+            <span>NHẮN ZALO: 0845.663.357 (24/7)</span>
           </a>
         </div>
 

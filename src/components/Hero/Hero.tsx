@@ -7,10 +7,9 @@ import { useMagneticHover } from '../../hooks/useScrollReveal';
 
 interface HeroProps {
   onExploreWork: () => void;
-  onOpenInquiry: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
+export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
   const contentRef = React.useRef<HTMLDivElement>(null);
   const isInView = useInView(contentRef, { amount: 0.2 });
   const magnetic = useMagneticHover();
@@ -145,23 +144,31 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onOpenInquiry }) => {
               transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s',
             }}
           >
-            <motion.button
-              ref={magnetic.ref as React.RefObject<HTMLButtonElement>}
-              onClick={() => { sound.playClick(); onOpenInquiry(); }}
+            <motion.a
+              ref={magnetic.ref as React.RefObject<HTMLAnchorElement>}
+              href="https://zalo.me/0845663357"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => sound.playClick()}
               className="btn-primary interactive"
+              data-cursor="NHẮN ZALO"
               style={{
                 padding: '14px 30px',
                 backgroundColor: 'var(--color-accent)',
                 color: '#FFFFFF',
                 boxShadow: '0 8px 25px rgba(49, 92, 255, 0.35)',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
                 x: magnetic.magneticStyle.x,
                 y: magnetic.magneticStyle.y,
               }}
               {...magnetic.handlers}
             >
-              <span>BẮT ĐẦU DỰ ÁN</span>
+              <span>BẮT ĐẦU QUA ZALO</span>
               <ArrowUpRight size={16} />
-            </motion.button>
+            </motion.a>
 
             <button
               onClick={() => { sound.playClick(); onExploreWork(); }}

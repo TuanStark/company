@@ -38,7 +38,7 @@ const faqData = [
   },
   {
     q: 'Làm thế nào để bắt đầu một dự án với S.T.A.R.K?',
-    a: 'Bấm nút "BẮT ĐẦU DỰ ÁN" trên website hoặc gửi email mô tả ngắn về dự án của bạn. Chúng tôi sẽ sắp xếp một buổi trao đổi miễn phí để tìm hiểu nhu cầu và đưa ra đề xuất phù hợp.',
+    a: 'Bấm nút "BẮT ĐẦU DỰ ÁN" trên website hoặc nhắn tin qua Zalo mô tả ngắn về dự án của bạn. Đội ngũ S.T.A.R.K sẽ trao đổi trực tiếp và tư vấn giải pháp phù hợp nhất hoàn toàn miễn phí.',
   },
 ];
 

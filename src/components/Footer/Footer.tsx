@@ -151,6 +151,7 @@ export const Footer: React.FC = () => {
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {[
+                { label: 'ZALO: 0845.663.357 (24/7)', url: 'https://zalo.me/0845663357', isZalo: true },
                 { label: 'INSTAGRAM', url: 'https://instagram.com' },
                 { label: 'BEHANCE', url: 'https://behance.net' },
                 { label: 'LINKEDIN', url: 'https://linkedin.com' },
@@ -163,16 +164,17 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noreferrer"
                   className="interactive"
-                  data-cursor="MỞ LIÊN KẾT"
+                  data-cursor={s.isZalo ? 'NHẮN ZALO' : 'MỞ LIÊN KẾT'}
                   style={{
                     fontFamily: 'var(--font-body)',
                     fontSize: '0.8125rem',
-                    color: '#94A3B8',
+                    color: s.isZalo ? 'var(--color-accent)' : '#94A3B8',
+                    fontWeight: s.isZalo ? 600 : 400,
                     textDecoration: 'none',
                     transition: 'color 0.2s ease',
                   }}
                   onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
-                  onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#94A3B8')}
+                  onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = s.isZalo ? 'var(--color-accent)' : '#94A3B8')}
                 >
                   {s.label} ↗
                 </a>

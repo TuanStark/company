@@ -63,7 +63,7 @@ const pricingTiers: PricingTier[] = [
       'Giỏ hàng & Đặt hàng tự động 24/7',
       'Thanh toán online (Quét mã QR tự động, VNPay, Momo)',
       'Quản lý sản phẩm, tồn kho & mã giảm giá',
-      'Tự động gửi thông báo đơn hàng qua Email / Zalo',
+      'Tự động gửi thông báo đơn hàng qua Zalo / SMS',
     ],
     ctaText: 'Đăng Ký Gói Này',
   },
@@ -100,10 +100,7 @@ export const Investment: React.FC = () => {
 
   const handleSelectTier = (_tier: PricingTier) => {
     sound.playClick();
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    window.open('https://zalo.me/0845663357', '_blank');
   };
 
   return (
@@ -387,6 +384,7 @@ export const Investment: React.FC = () => {
                 <button
                   onClick={() => handleSelectTier(tier)}
                   className="interactive"
+                  data-cursor="NHẮN ZALO"
                   style={{
                     width: '100%',
                     padding: '11px 16px',

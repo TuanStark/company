@@ -5,11 +5,7 @@ import { ProjectCard } from './ProjectCard';
 import { sound } from '../../utils/sound';
 import { ArrowRight, Layers, Search } from 'lucide-react';
 
-interface PortfolioProps {
-  onOpenInquiry?: (projectTitle?: string) => void;
-}
-
-export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
+export const Portfolio: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showAllProjects, setShowAllProjects] = useState<boolean>(true);
@@ -300,13 +296,8 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onOpenInquiry }) => {
                 >
                   <ProjectCard
                     project={project}
-                    onInquireProject={(p) => {
-                      if (onOpenInquiry) {
-                        onOpenInquiry(p.title);
-                      } else {
-                        const el = document.getElementById('contact');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
-                      }
+                    onInquireProject={() => {
+                      window.open('https://zalo.me/0845663357', '_blank');
                     }}
                   />
                 </div>

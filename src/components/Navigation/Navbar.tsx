@@ -1,13 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, PhoneCall } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { MenuOverlay } from './MenuOverlay';
 import { sound } from '../../utils/sound';
 
-interface NavbarProps {
-  onOpenInquiry?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -160,12 +156,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
               })}
             </div>
 
-            {/* Right Actions: Quick hotline/consultation + Primary CTA */}
+            {/* Right Actions: Quick Zalo consultation + Primary CTA */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              {/* Quick Contact / Hotline link */}
+              {/* Quick Contact / Zalo Consultation link */}
               <a
-                href="mailto:hello@stark.digital"
+                href="https://zalo.me/0845663357"
+                target="_blank"
+                rel="noreferrer"
                 className="desktop-contact-btn interactive"
+                data-cursor="NHẮN ZALO"
                 style={{
                   display: 'none',
                   alignItems: 'center',
@@ -190,18 +189,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
                     color: var(--color-accent) !important;
                   }
                 `}</style>
-                <PhoneCall size={13} color="var(--color-accent)" />
-                <span>TƯ VẤN 1:1</span>
+                <MessageCircle size={13} color="var(--color-accent)" />
+                <span>TƯ VẤN ZALO</span>
               </a>
 
-              {/* Main CTA Button */}
-              <button
-                onClick={() => {
-                  sound.playClick();
-                  if (onOpenInquiry) onOpenInquiry();
-                  else scrollToSection('contact');
-                }}
+              {/* Main CTA Button — Direct Zalo consultation */}
+              <a
+                href="https://zalo.me/0845663357"
+                target="_blank"
+                rel="noreferrer"
                 className="desktop-cta-btn interactive"
+                data-cursor="NHẮN ZALO"
                 style={{
                   background: '#1A1A1A',
                   color: '#F4F3EF',
@@ -211,12 +209,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
                   fontFamily: 'var(--font-body)',
                   fontSize: '0.8125rem',
                   fontWeight: 600,
-                  cursor: 'pointer',
                   display: 'none',
                   alignItems: 'center',
                   gap: '6px',
                   boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
                   transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                  textDecoration: 'none',
                 }}
               >
                 <style>{`
@@ -229,10 +227,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
                     box-shadow: 0 6px 18px rgba(49, 92, 255, 0.35) !important;
                   }
                 `}</style>
-                <ArrowUpRight size={13} />
                 <span>BÁO GIÁ & TƯ VẤN</span>
                 <ArrowUpRight size={14} />
-              </button>
+              </a>
 
               {/* Mobile Menu Toggle */}
               <button
