@@ -45,7 +45,8 @@ html {
   font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text-main);
-  scroll-behavior: auto; /* Managed via Lenis */
+  scroll-behavior: auto;
+  /* Managed via Lenis */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -178,6 +179,7 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -190,6 +192,7 @@ body {
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .clip-reveal.is-visible {
   clip-path: inset(0 0% 0 0);
 }
@@ -199,6 +202,7 @@ body {
   clip-path: inset(0 50% 0 50%);
   transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .clip-reveal-center.is-visible {
   clip-path: inset(0 0% 0 0%);
 }
@@ -208,15 +212,24 @@ body {
   width: 0%;
   transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .line-grow.is-visible {
   width: 100%;
 }
 
 /* Counter pulse (scale bounce when counter finishes) */
 @keyframes counterPulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 .counter-complete {
@@ -225,8 +238,17 @@ body {
 
 /* Ambient glow pulse (for Contact section) */
 @keyframes glowPulse {
-  0%, 100% { opacity: 0.08; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 0.14; transform: translate(-50%, -50%) scale(1.08); }
+
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.14;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
 }
 
 .glow-pulse {
@@ -262,13 +284,11 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(255, 255, 255, 0.012) 2px,
-    rgba(255, 255, 255, 0.012) 4px
-  );
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.012) 2px,
+      rgba(255, 255, 255, 0.012) 4px);
   pointer-events: none;
   z-index: 1;
 }
@@ -281,20 +301,52 @@ body {
 }
 
 @keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* Glitch text effect (for DigitalLab heading) */
 @keyframes glitchShift {
-  0%, 100% { text-shadow: none; }
-  10% { text-shadow: -2px 0 #FF006E, 2px 0 #00D4FF; }
-  20% { text-shadow: 2px 0 #FF006E, -2px 0 #00D4FF; }
-  30% { text-shadow: none; }
-  40% { text-shadow: -1px 0 #FF006E, 1px 0 #00D4FF; clip-path: inset(40% 0 30% 0); }
-  50% { text-shadow: none; clip-path: none; }
-  60% { text-shadow: 1px 0 #FF006E, -1px 0 #00D4FF; }
-  70% { text-shadow: none; }
+
+  0%,
+  100% {
+    text-shadow: none;
+  }
+
+  10% {
+    text-shadow: -2px 0 #FF006E, 2px 0 #00D4FF;
+  }
+
+  20% {
+    text-shadow: 2px 0 #FF006E, -2px 0 #00D4FF;
+  }
+
+  30% {
+    text-shadow: none;
+  }
+
+  40% {
+    text-shadow: -1px 0 #FF006E, 1px 0 #00D4FF;
+    clip-path: inset(40% 0 30% 0);
+  }
+
+  50% {
+    text-shadow: none;
+    clip-path: none;
+  }
+
+  60% {
+    text-shadow: 1px 0 #FF006E, -1px 0 #00D4FF;
+  }
+
+  70% {
+    text-shadow: none;
+  }
 }
 
 .glitch-text {
@@ -303,8 +355,13 @@ body {
 
 /* Shimmer border for popular pricing card */
 @keyframes shimmerRotate {
-  0% { --shimmer-angle: 0deg; }
-  100% { --shimmer-angle: 360deg; }
+  0% {
+    --shimmer-angle: 0deg;
+  }
+
+  100% {
+    --shimmer-angle: 360deg;
+  }
 }
 
 @property --shimmer-angle {
@@ -325,14 +382,28 @@ body {
 
 /* Curtain reveal (for Studio values) */
 @keyframes curtainWipe {
-  0% { transform: scaleX(1); transform-origin: left; }
-  100% { transform: scaleX(0); transform-origin: right; }
+  0% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
 }
 
 /* Typewriter cursor blink */
 @keyframes cursorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 .typewriter-cursor::after {
@@ -347,12 +418,14 @@ body {
 .accordion-content {
   overflow: hidden;
   transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Progress bar fill animation */
 @keyframes progressFill {
-  0% { width: 0%; }
+  0% {
+    width: 0%;
+  }
 }
 
 /* Horizontal scroll container for CaseStudy */
@@ -363,14 +436,50 @@ body {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
-.horizontal-scroll-snap::-webkit-scrollbar { display: none; }
-.horizontal-scroll-snap > * {
+
+.horizontal-scroll-snap::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-scroll-snap>* {
   scroll-snap-align: start;
   flex-shrink: 0;
 }
 
+/* Capabilities 4-Pillar Grid */
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .capabilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .capabilities-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.capabilities-card {
+  position: relative;
+  background: var(--color-dark-surface);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+}
+
 /* Accessibility: Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -397,4 +506,3 @@ body {
     animation: none !important;
   }
 }
-
