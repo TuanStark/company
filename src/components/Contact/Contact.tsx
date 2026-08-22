@@ -53,7 +53,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenInquiry }) => {
             }}
           >
             <span style={{ width: '6px', height: '6px', backgroundColor: '#2457FF', borderRadius: '50%' }} />
-            12 — KHỞI ĐỘNG DỰ ÁN // KẾT NỐI VỚI STUDIO
+            15 — BẮT ĐẦU
           </span>
         </div>
 

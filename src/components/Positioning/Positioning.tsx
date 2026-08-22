@@ -1,16 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-export const Positioning: React.FC = () => {
+const products = [
+  'WEBSITE THƯƠNG HIỆU',
+  'DIGITAL PRODUCT',
+  'E-COMMERCE',
+  'WEB APPLICATION',
+  'BRAND EXPERIENCE',
+  'INTERACTIVE EXPERIENCE',
+  'CREATIVE DEVELOPMENT',
+  '3D / WEBGL',
+];
+
+export const Products: React.FC = () => {
   return (
     <section
-      id="positioning"
+      id="products"
       style={{
-        paddingTop: 'clamp(5.5rem, 11vh, 8rem)',
-        paddingBottom: 'clamp(5.5rem, 11vh, 8rem)',
-        backgroundColor: '#E8E8E3',
-        position: 'relative',
-        borderTop: '1px solid rgba(20, 20, 22, 0.08)',
+        paddingTop: 'var(--section-py)',
+        paddingBottom: 'var(--section-py)',
+        backgroundColor: 'var(--color-bg-alt)',
+        borderTop: '1px solid var(--color-border)',
       }}
     >
       <div className="stark-container">
@@ -22,9 +32,9 @@ export const Positioning: React.FC = () => {
             alignItems: 'start',
           }}
         >
-          {/* Main Headline */}
+          {/* Left: Heading */}
           <div>
-            <span className="section-tag">02 — ĐỊNH VỊ // CHÚNG TÔI LÀ AI</span>
+            <span className="section-tag">04 — SẢN PHẨM</span>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -33,73 +43,72 @@ export const Positioning: React.FC = () => {
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2rem, 4.2vw, 3.4rem)',
-                fontWeight: 800,
+                fontWeight: 700,
                 letterSpacing: '-0.03em',
-                lineHeight: 1.12,
-                color: '#141416',
+                lineHeight: 1.08,
+                color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
-                marginTop: '0.75rem',
+                marginTop: '0.5rem',
               }}
             >
-              CHÚNG TÔI TẠO RA
+              KHÔNG CHỈ LÀ
               <br />
-              NHỮNG TRẢI NGHIỆM SỐ
-              <br />
-              <span style={{ color: '#2457FF' }}>ĐỂ LẠI DẤU ẤN KHÓ PHAI.</span>
+              <span style={{ color: 'var(--color-accent)' }}>MỘT WEBSITE.</span>
             </motion.h2>
           </div>
 
-          {/* Description & Core Pillars */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          {/* Right: Description + Product List */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <p
               style={{
-                fontSize: 'clamp(1.1rem, 1.6vw, 1.3rem)',
-                color: '#1A1A1D',
-                lineHeight: 1.6,
+                fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
+                color: 'var(--color-text-main)',
+                lineHeight: 1.65,
                 fontWeight: 500,
               }}
             >
-              S.T.A.R.K là studio thiết kế số và phát triển sáng tạo độc lập, kết hợp chiến lược, nghệ thuật thị giác, tương tác và kỹ thuật công nghệ để tạo ra những trải nghiệm số khác biệt.
+              S.T.A.R.K kết hợp chiến lược, thiết kế, công nghệ và tương tác để
+              tạo ra những sản phẩm số vừa đẹp, vừa có mục đích.
             </p>
 
-            <p style={{ color: '#55555A', fontSize: '0.95rem', lineHeight: 1.65 }}>
-              Chúng tôi hợp tác cùng các thương hiệu tham vọng để kiến tạo website, cửa hàng flagship thương mại số, không gian 3D WebGL và các sản phẩm số mang tính biểu tượng, nơi chuẩn mực kỹ thuật và xúc cảm thẩm mỹ hòa làm một.
-            </p>
-
-            {/* Core Capability Badges */}
+            {/* Product Tags */}
             <div
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '8px',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid rgba(20, 20, 22, 0.1)',
+                gap: '10px',
+                paddingTop: '1.5rem',
+                borderTop: '1px solid var(--color-border)',
               }}
             >
-              {[
-                'WEBSITE BIỂU TƯỢNG',
-                'TRẢI NGHIỆM THƯƠNG HIỆU',
-                'E-COMMERCE XA XỈ',
-                'SẢN PHẨM SỐ & SAAS',
-                'TƯƠNG TÁC ĐỘNG LỰC',
-                '3D / WEBGL REALTIME',
-                'BIÊN ĐẠO CHUYỂN ĐỘNG',
-              ].map((pill) => (
-                <span
-                  key={pill}
+              {products.map((product, idx) => (
+                <motion.span
+                  key={product}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: idx * 0.04 }}
                   style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.7rem',
-                    padding: '6px 14px',
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '0.85rem',
+                    padding: '10px 20px',
                     borderRadius: '100px',
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid rgba(20, 20, 22, 0.08)',
-                    color: '#2A2A2E',
+                    backgroundColor: 'var(--color-card)',
+                    border: '1px solid var(--color-border)',
+                    color: 'var(--color-text-main)',
                     fontWeight: 600,
+                    letterSpacing: '0.02em',
+                    cursor: 'default',
+                    transition: 'all 0.3s ease',
+                  }}
+                  whileHover={{
+                    backgroundColor: 'var(--color-text-main)',
+                    color: 'var(--color-bg)',
+                    borderColor: 'var(--color-text-main)',
                   }}
                 >
-                  {pill}
-                </span>
+                  {product}
+                </motion.span>
               ))}
             </div>
           </div>

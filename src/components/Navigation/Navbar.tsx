@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowUpRight, PhoneCall, Sparkles } from 'lucide-react';
 import { MenuOverlay } from './MenuOverlay';
 import { sound } from '../../utils/sound';
 
@@ -11,92 +11,45 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      setIsScrolled(window.scrollY > 30);
 
-      const sections = [
-        'hero',
-        'positioning',
-        'snapshot',
-        'work',
-        'services',
-        'why-us',
-        'capabilities',
-        'process',
-        'tech-stack',
-        'studio',
-        'lab',
-        'contact'
-      ];
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
+      const sectionIds = ['hero', 'services', 'work', 'investment', 'process', 'studio', 'faq', 'contact'];
+      const scrollPos = window.scrollY + 200;
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
         if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 250 && rect.bottom >= 250) {
-            setActiveSection(sectionId);
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(id);
             break;
           }
         }
       }
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (id: string) => {
     sound.playClick();
-    setHoveredNav(null);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const isDarkSection = activeSection === 'contact' || activeSection === 'why-us';
-
-  // Useful navigation items with fast sub-links
   const navItems = [
-    {
-      id: 'work',
-      label: 'DỰ ÁN',
-      subLinks: [
-        { id: 'work', label: 'Tất Cả 10 Tác Phẩm' },
-        { id: 'snapshot', label: 'Bằng Chứng Năng Lực' },
-      ],
-    },
-    {
-      id: 'services',
-      label: 'DỊCH VỤ & NĂNG LỰC',
-      subLinks: [
-        { id: 'services', label: '8 Dịch Vụ Cốt Lõi' },
-        { id: 'capabilities', label: 'Bản Đồ Năng Lực' },
-        { id: 'why-us', label: 'Sự Khác Biệt S.T.A.R.K' },
-      ],
-    },
-    {
-      id: 'process',
-      label: 'QUY TRÌNH & CÔNG NGHỆ',
-      subLinks: [
-        { id: 'process', label: 'Quy Trình 6 Giai Đoạn' },
-        { id: 'tech-stack', label: 'Tầng Công Nghệ Thực Thi' },
-      ],
-    },
-    {
-      id: 'studio',
-      label: 'STUDIO',
-      subLinks: [
-        { id: 'studio', label: 'Về Atelier & Triết Lý' },
-        { id: 'positioning', label: 'Tuyên Ngôn Định Vị' },
-      ],
-    },
-    {
-      id: 'lab',
-      label: 'PHÒNG LAB',
-    },
+    { id: 'services', label: 'DỊCH VỤ' },
+    { id: 'work', label: 'DỰ ÁN' },
+    { id: 'investment', label: 'BẢNG GIÁ' },
+    { id: 'process', label: 'QUY TRÌNH' },
+    { id: 'studio', label: 'VỀ STUDIO' },
+    { id: 'faq', label: 'HỎI ĐÁP' },
   ];
 
   return (
@@ -108,8 +61,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
           left: 0,
           right: 0,
           zIndex: 900,
-          paddingTop: isScrolled ? '12px' : '20px',
-          paddingBottom: isScrolled ? '12px' : '20px',
+          paddingTop: isScrolled ? '10px' : '16px',
+          paddingBottom: isScrolled ? '10px' : '16px',
           transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
@@ -119,39 +72,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: isScrolled ? '10px 22px' : '14px 28px',
+              padding: isScrolled ? '9px 20px' : '11px 24px',
               borderRadius: '100px',
-              backgroundColor: isDarkSection
-                ? 'rgba(23, 23, 23, 0.94)'
-                : isScrolled
-                  ? 'rgba(243, 243, 239, 0.94)'
-                  : 'rgba(243, 243, 239, 0.8)',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
-              border: isDarkSection
-                ? '1px solid rgba(243, 243, 239, 0.12)'
-                : '1px solid rgba(20, 20, 22, 0.08)',
+              backgroundColor: isScrolled
+                ? 'rgba(244, 243, 239, 0.94)'
+                : 'rgba(244, 243, 239, 0.82)',
+              backdropFilter: 'blur(24px)',
+              WebkitBackdropFilter: 'blur(24px)',
+              border: isScrolled
+                ? '1px solid rgba(20, 20, 22, 0.12)'
+                : '1px solid rgba(20, 20, 22, 0.07)',
               boxShadow: isScrolled
-                ? '0 12px 30px rgba(0, 0, 0, 0.06)'
-                : '0 4px 15px rgba(0, 0, 0, 0.02)',
-              transition: 'all 0.4s ease',
+                ? '0 10px 32px rgba(0, 0, 0, 0.07)'
+                : '0 4px 14px rgba(0, 0, 0, 0.03)',
+              transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
           >
-            {/* Brand Logo */}
+            {/* Logo */}
             <button
               onClick={() => scrollToSection('hero')}
               className="interactive"
-              data-cursor="TRANG CHỦ"
               style={{
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
+                color: '#1A1A1A',
+                padding: 0,
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
-                color: isDarkSection ? '#F3F3EF' : '#141416',
-                textDecoration: 'none',
-                padding: 0,
+                gap: '4px',
               }}
             >
               <span
@@ -159,157 +108,106 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
                   fontFamily: 'var(--font-display)',
                   fontWeight: 800,
                   fontSize: '1.25rem',
-                  letterSpacing: '0.02em',
+                  letterSpacing: '0.01em',
                 }}
               >
-                S.T.A.R.K<span style={{ color: '#2457FF' }}>®</span>
+                S.T.A.R.K<span style={{ color: 'var(--color-accent)' }}>®</span>
               </span>
             </button>
 
-            {/* Desktop Navigation Links with Quick Sub-link Dropdowns */}
-            <div
-              style={{
-                display: 'none',
-                alignItems: 'center',
-                gap: '1.75rem',
-              }}
-              className="desktop-nav-links"
-            >
+            {/* Desktop Nav Links (Like Ximitech full navigation layout) */}
+            <div className="desktop-nav-links" style={{ display: 'none', alignItems: 'center', gap: '1.25rem' }}>
               <style>{`
-                @media (min-width: 960px) {
+                @media (min-width: 992px) {
                   .desktop-nav-links { display: flex !important; }
                 }
               `}</style>
               {navItems.map((item) => {
-                const isActive = activeSection === item.id || (item.subLinks && item.subLinks.some(s => s.id === activeSection));
-                const isHovered = hoveredNav === item.id;
-
+                const isActive = activeSection === item.id;
                 return (
-                  <div
+                  <button
                     key={item.id}
-                    style={{ position: 'relative' }}
-                    onMouseEnter={() => {
-                      sound.playHover();
-                      setHoveredNav(item.id);
+                    onClick={() => scrollToSection(item.id)}
+                    className="interactive"
+                    style={{
+                      background: isActive ? 'rgba(49, 92, 255, 0.08)' : 'none',
+                      border: 'none',
+                      borderRadius: '100px',
+                      cursor: 'pointer',
+                      fontFamily: 'var(--font-body)',
+                      fontSize: '0.785rem',
+                      letterSpacing: '0.04em',
+                      fontWeight: isActive ? 700 : 600,
+                      color: isActive ? 'var(--color-accent)' : '#222225',
+                      opacity: isActive ? 1 : 0.85,
+                      transition: 'all 0.2s ease',
+                      padding: '6px 12px',
                     }}
-                    onMouseLeave={() => setHoveredNav(null)}
+                    onMouseOver={(e) => {
+                      (e.currentTarget as HTMLElement).style.opacity = '1';
+                      (e.currentTarget as HTMLElement).style.color = 'var(--color-accent)';
+                    }}
+                    onMouseOut={(e) => {
+                      if (!isActive) {
+                        (e.currentTarget as HTMLElement).style.opacity = '0.85';
+                        (e.currentTarget as HTMLElement).style.color = '#222225';
+                      }
+                    }}
                   >
-                    <button
-                      onClick={() => scrollToSection(item.id)}
-                      className="interactive"
-                      data-cursor="XEM"
-                      style={{
-                        background: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        fontFamily: 'var(--font-body)',
-                        fontSize: '0.8125rem',
-                        letterSpacing: '0.04em',
-                        fontWeight: isActive ? 700 : 600,
-                        color: isDarkSection
-                          ? isActive ? '#2457FF' : '#F3F3EF'
-                          : isActive ? '#2457FF' : '#141416',
-                        opacity: isActive ? 1 : 0.85,
-                        transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        padding: '6px 0',
-                      }}
-                    >
-                      <span>{item.label}</span>
-                      {item.subLinks && (
-                        <ChevronDown size={13} style={{ opacity: 0.6, transform: isHovered ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s ease' }} />
-                      )}
-                    </button>
-
-                    {/* Dropdown Menu for Useful Sub-links */}
-                    {item.subLinks && isHovered && (
-                      <div
-                        style={{
-                          position: 'absolute',
-                          top: '100%',
-                          left: '50%',
-                          transform: 'translateX(-50%)',
-                          paddingTop: '10px',
-                          zIndex: 950,
-                          minWidth: '200px',
-                        }}
-                      >
-                        <div
-                          style={{
-                            backgroundColor: isDarkSection ? '#18181B' : '#FFFFFF',
-                            borderRadius: '14px',
-                            padding: '8px',
-                            border: isDarkSection ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(20, 20, 22, 0.08)',
-                            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.12)',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '4px',
-                          }}
-                        >
-                          {item.subLinks.map((sub) => (
-                            <button
-                              key={sub.id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                scrollToSection(sub.id);
-                              }}
-                              className="interactive"
-                              data-cursor="CHUYỂN ĐẾN"
-                              style={{
-                                background: 'transparent',
-                                border: 'none',
-                                textAlign: 'left',
-                                padding: '8px 12px',
-                                borderRadius: '8px',
-                                fontFamily: 'var(--font-body)',
-                                fontSize: '0.8rem',
-                                fontWeight: activeSection === sub.id ? 700 : 500,
-                                color: isDarkSection
-                                  ? activeSection === sub.id ? '#2457FF' : '#E8E8E3'
-                                  : activeSection === sub.id ? '#2457FF' : '#2A2A2E',
-                                cursor: 'pointer',
-                                transition: 'all 0.2s ease',
-                              }}
-                              onMouseOver={(e) => {
-                                (e.currentTarget as HTMLElement).style.backgroundColor = isDarkSection ? 'rgba(255, 255, 255, 0.06)' : '#F3F3EF';
-                                (e.currentTarget as HTMLElement).style.color = '#2457FF';
-                              }}
-                              onMouseOut={(e) => {
-                                (e.currentTarget as HTMLElement).style.backgroundColor = 'transparent';
-                                (e.currentTarget as HTMLElement).style.color = isDarkSection
-                                  ? activeSection === sub.id ? '#2457FF' : '#E8E8E3'
-                                  : activeSection === sub.id ? '#2457FF' : '#2A2A2E';
-                              }}
-                            >
-                              {sub.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                    {item.label}
+                  </button>
                 );
               })}
             </div>
 
-            {/* Right Nav Actions */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            {/* Right Actions: Quick hotline/consultation + Primary CTA */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              {/* Quick Contact / Hotline link */}
+              <a
+                href="mailto:hello@stark.digital"
+                className="desktop-contact-btn interactive"
+                style={{
+                  display: 'none',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: '#444448',
+                  textDecoration: 'none',
+                  padding: '7px 12px',
+                  borderRadius: '100px',
+                  border: '1px solid rgba(20, 20, 22, 0.08)',
+                  transition: 'all 0.25s ease',
+                }}
+              >
+                <style>{`
+                  @media (min-width: 1200px) {
+                    .desktop-contact-btn { display: inline-flex !important; }
+                  }
+                  .desktop-contact-btn:hover {
+                    border-color: var(--color-accent) !important;
+                    color: var(--color-accent) !important;
+                  }
+                `}</style>
+                <PhoneCall size={13} color="var(--color-accent)" />
+                <span>TƯ VẤN 1:1</span>
+              </a>
+
+              {/* Main CTA Button */}
               <button
                 onClick={() => {
                   sound.playClick();
                   if (onOpenInquiry) onOpenInquiry();
                   else scrollToSection('contact');
                 }}
-                className="desktop-inquiry-btn interactive"
-                data-cursor="LIÊN HỆ"
+                className="desktop-cta-btn interactive"
                 style={{
-                  background: isDarkSection ? '#F3F3EF' : '#141416',
-                  color: isDarkSection ? '#141416' : '#F3F3EF',
+                  background: '#1A1A1A',
+                  color: '#F4F3EF',
                   border: 'none',
                   borderRadius: '100px',
-                  padding: '9px 22px',
+                  padding: '8px 18px',
                   fontFamily: 'var(--font-body)',
                   fontSize: '0.8125rem',
                   fontWeight: 600,
@@ -317,64 +215,57 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInquiry }) => {
                   display: 'none',
                   alignItems: 'center',
                   gap: '6px',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
                   transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
                 <style>{`
                   @media (min-width: 640px) {
-                    .desktop-inquiry-btn { display: inline-flex !important; }
+                    .desktop-cta-btn { display: inline-flex !important; }
+                  }
+                  .desktop-cta-btn:hover {
+                    background: var(--color-accent) !important;
+                    transform: translateY(-1px);
+                    box-shadow: 0 6px 18px rgba(49, 92, 255, 0.35) !important;
                   }
                 `}</style>
-                <span>LIÊN HỆ DỰ ÁN</span>
+                <Sparkles size={13} color="#FFD700" />
+                <span>BÁO GIÁ & TƯ VẤN</span>
                 <ArrowUpRight size={14} />
               </button>
 
-              {/* Fullscreen Menu Toggle */}
+              {/* Mobile Menu Toggle */}
               <button
                 onClick={() => {
                   sound.playClick();
-                  setIsMenuOpen(true);
+                  setIsMenuOpen(!isMenuOpen);
                 }}
                 className="interactive"
-                data-cursor="MỤC LỤC"
-                aria-label="Mở mục lục điều hướng"
+                aria-label="Menu"
                 style={{
                   background: 'transparent',
-                  border: isDarkSection
-                    ? '1px solid rgba(243, 243, 239, 0.2)'
-                    : '1px solid rgba(20, 20, 22, 0.15)',
-                  color: isDarkSection ? '#F3F3EF' : '#141416',
+                  border: '1px solid rgba(20, 20, 22, 0.12)',
+                  color: '#1A1A1A',
                   borderRadius: '100px',
-                  padding: '8px 16px',
+                  padding: '7px 12px',
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
                   fontFamily: 'var(--font-body)',
-                  fontSize: '0.8125rem',
+                  fontSize: '0.75rem',
                   fontWeight: 600,
                   transition: 'all 0.25s ease',
                 }}
-                onMouseOver={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = '#2457FF';
-                  (e.currentTarget as HTMLElement).style.color = '#2457FF';
-                }}
-                onMouseOut={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = isDarkSection
-                    ? 'rgba(243, 243, 239, 0.2)'
-                    : 'rgba(20, 20, 22, 0.15)';
-                  (e.currentTarget as HTMLElement).style.color = isDarkSection ? '#F3F3EF' : '#141416';
-                }}
               >
-                <Menu size={15} />
-                <span>MỤC LỤC</span>
+                {isMenuOpen ? <X size={15} /> : <Menu size={15} />}
+                <span style={{ display: 'none' }} className="mobile-menu-text">MENU</span>
               </button>
             </div>
           </nav>
         </div>
       </header>
 
-      {/* Fullscreen Menu Modal with All 12 Sections */}
       <MenuOverlay
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}

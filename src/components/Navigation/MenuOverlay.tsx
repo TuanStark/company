@@ -10,15 +10,15 @@ interface MenuOverlayProps {
 }
 
 const navLinks = [
-  { id: 'work', label: 'TÁC PHẨM & DỰ ÁN', subtitle: '10 Dự Án Biểu Tượng (WebGL, Commerce, Spatial)', count: '01' },
-  { id: 'services', label: 'DỊCH VỤ CỐT LÕI', subtitle: '8 Lĩnh Vực Chuyên Môn & Mô Phỏng Trực Tiếp', count: '02' },
-  { id: 'capabilities', label: 'BẢN ĐỒ NĂNG LỰC', subtitle: 'Thiết Kế, Trải Nghiệm, Kỹ Thuật & Thương Mại Số', count: '03' },
-  { id: 'why-us', label: 'SỰ KHÁC BIỆT', subtitle: 'Không Chỉ Đẹp Mắt. Được Tạo Ra Với Mục Tiêu.', count: '04' },
-  { id: 'process', label: 'QUY TRÌNH 6 BƯỚC', subtitle: 'Từ Ý Tưởng Đầu Tiên Đến Trải Nghiệm Hoàn Mỹ', count: '05' },
-  { id: 'tech-stack', label: 'CÔNG NGHỆ THỰC THI', subtitle: 'Frontend, WebGL 3D, Shaders & Edge Cloud', count: '06' },
-  { id: 'studio', label: 'VỀ S.T.A.R.K STUDIO', subtitle: 'Triết Lý, Phương Pháp, Con Người & Đối Tác', count: '07' },
-  { id: 'lab', label: 'PHÒNG THỬ NGHIỆM LAB', subtitle: 'Thử Nghiệm Nghệ Thuật Chữ, Shaders & Vật Lý', count: '08' },
-  { id: 'contact', label: 'KHỞI ĐỘNG DỰ ÁN', subtitle: 'Phiếu Khởi Động & Đăng Ký Commission', count: '09' },
+  { id: 'work', label: 'DỰ ÁN', subtitle: 'Những gì chúng tôi đã tạo ra', count: '01' },
+  { id: 'services', label: 'DỊCH VỤ', subtitle: 'Chúng tôi có thể giúp bạn những gì', count: '02' },
+  { id: 'capabilities', label: 'NĂNG LỰC', subtitle: 'Từ ý tưởng đến sản phẩm hoàn chỉnh', count: '03' },
+  { id: 'investment', label: 'MỨC ĐẦU TƯ', subtitle: 'Mỗi dự án đều có một quy mô khác nhau', count: '04' },
+  { id: 'faq', label: 'CÂU HỎI THƯỜNG GẶP', subtitle: 'Những thắc mắc phổ biến', count: '05' },
+  { id: 'studio', label: 'VỀ STUDIO', subtitle: 'Thiết kế với mục đích, công nghệ với lý do', count: '06' },
+  { id: 'process', label: 'QUY TRÌNH', subtitle: 'Từ ý tưởng đến trải nghiệm hoàn chỉnh', count: '07' },
+  { id: 'lab', label: 'PHÒNG LAB', subtitle: 'Nơi chúng tôi thử những điều mới', count: '08' },
+  { id: 'contact', label: 'BẮT ĐẦU DỰ ÁN', subtitle: 'Liên hệ và khởi động dự án', count: '09' },
 ];
 
 export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNavigate }) => {

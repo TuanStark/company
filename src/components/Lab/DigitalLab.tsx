@@ -33,7 +33,7 @@ export const DigitalLab: React.FC = () => {
           }}
         >
           <div>
-            <span className="section-tag">11 — S.T.A.R.K / LAB // PHÒNG THỬ NGHIỆM SÁNG TẠO</span>
+            <span className="section-tag">14 — LAB</span>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
@@ -45,9 +45,9 @@ export const DigitalLab: React.FC = () => {
                 textTransform: 'uppercase',
               }}
             >
-              PHÒNG THỬ NGHIỆM,
+              NƠI CHÚNG TÔI THỬ
               <br />
-              <span style={{ color: '#2457FF' }}>NƠI CHÚNG TÔI SÁNG TẠO.</span>
+              <span style={{ color: '#2457FF' }}>NHỮNG ĐIỀU MỚI.</span>
             </h2>
           </div>
 

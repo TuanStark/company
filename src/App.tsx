@@ -2,15 +2,18 @@ import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navigation/Navbar';
 import { Hero } from './components/Hero/Hero';
-import { Positioning } from './components/Positioning/Positioning';
 import { StudioSnapshot } from './components/Snapshot/StudioSnapshot';
+import { CustomerNeeds } from './components/CustomerNeeds/CustomerNeeds';
+import { Products } from './components/Positioning/Positioning';
 import { Portfolio } from './components/Portfolio/Portfolio';
-import { Services } from './components/Services/Services';
 import { WhyUs } from './components/WhyUs/WhyUs';
+import { Services } from './components/Services/Services';
 import { CapabilitiesSection } from './components/Capabilities/CapabilitiesSection';
-import { Process } from './components/Process/Process';
-import { TechStack } from './components/TechStack/TechStack';
+import { Investment } from './components/Investment/Investment';
+import { CaseStudy } from './components/CaseStudy/CaseStudy';
+import { FAQ } from './components/FAQ/FAQ';
 import { Studio } from './components/Studio/Studio';
+import { Process } from './components/Process/Process';
 import { DigitalLab } from './components/Lab/DigitalLab';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
@@ -55,10 +58,10 @@ export const App: React.FC = () => {
       {/* Adaptive Interactive Cursor */}
       <CustomCursor />
 
-      {/* Primary 5-Item Studio Navigation */}
+      {/* Navigation */}
       <Navbar onOpenInquiry={() => setIsInquiryOpen(true)} />
 
-      {/* 12-Section Progressive Business Narrative */}
+      {/* 15-Section Business Flow */}
       <main>
         {/* 01 — HERO */}
         <Hero
@@ -66,44 +69,53 @@ export const App: React.FC = () => {
           onOpenInquiry={() => setIsInquiryOpen(true)}
         />
 
-        {/* 02 — POSITIONING */}
-        <Positioning />
-
-        {/* 03 — PROOF / STUDIO SNAPSHOT */}
+        {/* 02 — TRUST / GIỚI THIỆU NHANH */}
         <StudioSnapshot />
 
-        {/* 04 — SELECTED WORK (5 Featured Editorial Compositions + 10 Demonstrations) */}
-        <Portfolio />
+        {/* 03 — NHU CẦU KHÁCH HÀNG */}
+        <CustomerNeeds />
 
-        {/* 05 — WHAT WE DO (8 Core Services Editorial List) */}
-        <Services />
+        {/* 04 — S.T.A.R.K TẠO RA GÌ */}
+        <Products />
 
-        {/* 06 — WHY S.T.A.R.K (Not Just Beautiful. Built With Purpose) */}
+        {/* 05 — DỰ ÁN TIÊU BIỂU */}
+        <Portfolio onOpenInquiry={() => setIsInquiryOpen(true)} />
+
+        {/* 06 — TẠI SAO S.T.A.R.K */}
         <WhyUs />
 
-        {/* 07 — CAPABILITIES (Design, Experience, Engineering, Digital) */}
+        {/* 07 — DỊCH VỤ */}
+        <Services />
+
+        {/* 08 — NĂNG LỰC */}
         <CapabilitiesSection />
 
-        {/* 08 — PROCESS (From First Idea to Final Experience) */}
-        <Process />
+        {/* 09 — MỨC ĐẦU TƯ */}
+        <Investment />
 
-        {/* 09 — TECHNOLOGY (Technology Behind The Experience) */}
-        <TechStack />
+        {/* 10 — CASE STUDY */}
+        <CaseStudy />
 
-        {/* 10 — STUDIO (Design With Intent. Technology With Purpose) */}
+        {/* 11 — FAQ */}
+        <FAQ />
+
+        {/* 12 — STUDIO */}
         <Studio />
 
-        {/* 11 — LAB (The Lab — Where We Experiment) */}
+        {/* 13 — QUY TRÌNH */}
+        <Process />
+
+        {/* 14 — LAB */}
         <DigitalLab />
 
-        {/* 12 — FINAL CTA (Have A Project Worth Building?) */}
+        {/* 15 — CTA CUỐI */}
         <Contact onOpenInquiry={() => setIsInquiryOpen(true)} />
       </main>
 
-      {/* Studio Footer */}
+      {/* Footer */}
       <Footer />
 
-      {/* Project Inquiry Dossier Modal */}
+      {/* Project Inquiry Modal */}
       <ProjectInquiryModal
         isOpen={isInquiryOpen}
         onClose={() => setIsInquiryOpen(false)}
