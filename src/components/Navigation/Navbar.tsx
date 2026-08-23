@@ -96,9 +96,21 @@ export const Navbar: React.FC = () => {
                 padding: 0,
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
+                gap: '8px',
               }}
             >
+              <img
+                src="/logo.jpeg"
+                alt="S.T.A.R.K Logo"
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  borderRadius: '6px',
+                  objectFit: 'cover',
+                  display: 'block',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)',
+                }}
+              />
               <span
                 style={{
                   fontFamily: 'var(--font-display)',

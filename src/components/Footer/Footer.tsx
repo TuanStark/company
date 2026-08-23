@@ -43,18 +43,39 @@ export const Footer: React.FC = () => {
               transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s',
             }}
           >
-            <span
+            <div
               style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.75rem',
-                fontWeight: 800,
-                letterSpacing: '0.02em',
-                display: 'block',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
                 marginBottom: '0.75rem',
               }}
             >
-              S.T.A.R.K<span style={{ color: 'var(--color-accent)' }}>®</span>
-            </span>
+              <img
+                src="/logo.jpeg"
+                alt="S.T.A.R.K Logo"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '8px',
+                  objectFit: 'cover',
+                  display: 'block',
+                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.75rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.02em',
+                  display: 'block',
+                }}
+              >
+                S.T.A.R.K<span style={{ color: 'var(--color-accent)' }}>®</span>
+              </span>
+            </div>
             <p
               style={{
                 fontFamily: 'var(--font-body)',
