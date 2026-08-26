@@ -79,7 +79,7 @@ export const FAQ: React.FC = () => {
                 fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)',
                 fontWeight: 800,
                 letterSpacing: '-0.03em',
-                lineHeight: 1.05,
+                lineHeight: 1.15,
                 color: 'var(--color-text-main)',
                 textTransform: 'uppercase',
               }}
@@ -109,7 +109,7 @@ export const FAQ: React.FC = () => {
                   <div
                     style={{
                       position: 'absolute',
-                      left: '-1px',
+                      left: 0,
                       top: isOpen ? '10%' : '50%',
                       width: '3px',
                       height: isOpen ? '80%' : '0%',
@@ -127,8 +127,7 @@ export const FAQ: React.FC = () => {
                       justifyContent: 'space-between',
                       alignItems: 'center',
                       gap: '1rem',
-                      padding: 'clamp(1.25rem, 2vw, 1.5rem) 0',
-                      paddingLeft: '10px',
+                      padding: 'clamp(1.25rem, 2vw, 1.5rem) 0.5rem clamp(1.25rem, 2vw, 1.5rem) 1rem',
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
@@ -186,8 +185,10 @@ export const FAQ: React.FC = () => {
                             fontSize: '0.9rem',
                             color: 'var(--color-text-muted)',
                             lineHeight: 1.65,
+                            paddingLeft: 'calc(1rem + 24px + 1rem)',
+                            paddingRight: '1rem',
                             paddingBottom: '1.5rem',
-                            maxWidth: '600px',
+                            maxWidth: '650px',
                           }}
                         >
                           {item.a}
