@@ -100,8 +100,12 @@ export const Navbar: React.FC = () => {
               }}
             >
               <img
-                src="/logo.jpeg"
-                alt="S.T.A.R.K Logo"
+                src="/logo-thumb.png"
+                alt="S.T.A.R.K Digital Studio Logo"
+                width={28}
+                height={28}
+                loading="eager"
+                decoding="async"
                 style={{
                   width: '28px',
                   height: '28px',

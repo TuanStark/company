@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://starkstudio.vn/</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    
+    <!-- Branding & Social Artwork -->
+    <image:image>
+      <image:loc>https://starkstudio.vn/og-image.jpg</image:loc>
+      <image:title>S.T.A.R.K — Digital Studio &amp; Creative Engineering</image:title>
+      <image:caption>Kiến tạo sản phẩm số và trải nghiệm tương tác đẳng cấp dành cho thương hiệu dẫn đầu.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://starkstudio.vn/logo-512.png</image:loc>
+      <image:title>S.T.A.R.K Logo</image:title>
+    </image:image>
+
+    <!-- Case Studies & Showcase Works -->
+    <image:image>
+      <image:loc>https://starkstudio.vn/images/case-studies/ana-cover.jpg</image:loc>
+      <image:title>All Nippon Airways (ANA) — Digital Transformation</image:title>
+      <image:caption>Tái thiết kế hệ sinh thái số và trải nghiệm đặt vé hàng không quốc tế.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://starkstudio.vn/images/case-studies/nagatanien-cover.jpg</image:loc>
+      <image:title>Nagatanien — E-Commerce &amp; Brand Storytelling</image:title>
+      <image:caption>Trải nghiệm mua sắm trực tuyến kết hợp di sản văn hóa ẩm thực Nhật Bản.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://starkstudio.vn/images/case-studies/sendenkaigi-cover.jpg</image:loc>
+      <image:title>Sendenkaigi — Media Platform &amp; Community</image:title>
+      <image:caption>Nền tảng xuất bản nội dung số và quản lý cộng đồng tiếp thị truyền thông.</image:caption>
+    </image:image>
+  </url>
+</urlset>

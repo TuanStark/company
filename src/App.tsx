@@ -18,6 +18,7 @@ import { DigitalLab } from './components/Lab/DigitalLab';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 import { CustomCursor } from './components/Cursor/CustomCursor';
+import { SEOHead } from './components/SEO/SEOHead';
 
 export const App: React.FC = () => {
   useEffect(() => {
@@ -49,6 +50,9 @@ export const App: React.FC = () => {
 
   return (
     <div className="stark-app" style={{ minHeight: '100vh', position: 'relative' }}>
+      {/* Dynamic SEO Head Management */}
+      <SEOHead />
+
       {/* Subtle Film Grain Noise Texture */}
       <div className="noise-overlay" />
 

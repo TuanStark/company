@@ -1,35 +1,397 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" prefix="og: https://ogp.me/ns#">
 
 <head>
+  <!-- 1. Technical & Character Set -->
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
-  <link rel="apple-touch-icon" href="/logo.jpeg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S.T.A.R.K — Thiết kế những trải nghiệm số đáng nhớ</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+  <!-- 2. Primary SEO Metadata -->
+  <title>S.T.A.R.K — Digital Studio &amp; Creative Engineering | Thiết Kế Website &amp; UI/UX Đẳng Cấp</title>
+  <meta name="title" content="S.T.A.R.K — Digital Studio &amp; Creative Engineering | Thiết Kế Website &amp; UI/UX Đẳng Cấp" />
   <meta name="description"
-    content="S.T.A.R.K là digital studio chuyên thiết kế và phát triển website, sản phẩm số và trải nghiệm tương tác cho những thương hiệu muốn tạo ra dấu ấn khác biệt trên môi trường số." />
-  
-  <!-- Open Graph / Facebook / Zalo -->
+    content="S.T.A.R.K là digital studio hàng đầu chuyên thiết kế UI/UX độc bản, phát triển website hiệu năng cao, trải nghiệm 3D tương tác và hệ thống số cho các thương hiệu dẫn đầu." />
+  <meta name="keywords"
+    content="thiết kế website, thiết kế UI UX, digital studio việt nam, lập trình web 3D, three.js agency, thiết kế website doanh nghiệp, creative engineering, stark studio, phát triển web cao cấp, web design vietnam" />
+  <meta name="author" content="S.T.A.R.K Digital Studio" />
+  <meta name="publisher" content="S.T.A.R.K Digital Studio" />
+  <meta name="copyright" content="© 2026 S.T.A.R.K Digital Studio. All rights reserved." />
+
+  <!-- 3. Canonical URL -->
+  <link rel="canonical" href="https://starkstudio.vn/" />
+
+  <!-- 4. Search Engine Crawler Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+  <!-- 5. Local SEO & Geographic Directives (Vietnam) -->
+  <meta name="geo.region" content="VN-SG" />
+  <meta name="geo.placename" content="Thành phố Hồ Chí Minh, Việt Nam" />
+  <meta name="geo.position" content="10.7769;106.7009" />
+  <meta name="ICBM" content="10.7769, 106.7009" />
+
+  <!-- 6. Open Graph / Facebook / Zalo / LinkedIn -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="S.T.A.R.K — Digital Design & Creative Engineering" />
-  <meta property="og:description" content="Thiết kế và phát triển website, sản phẩm số và trải nghiệm tương tác đẳng cấp." />
-  <meta property="og:image" content="/logo.jpeg" />
+  <meta property="og:url" content="https://starkstudio.vn/" />
+  <meta property="og:site_name" content="S.T.A.R.K Digital Studio" />
+  <meta property="og:title" content="S.T.A.R.K — Digital Studio &amp; Creative Engineering" />
+  <meta property="og:description"
+    content="Studio thiết kế UI/UX độc bản, phát triển website biểu tượng và trải nghiệm 3D tương tác cao cấp cho các thương hiệu dẫn đầu." />
+  <meta property="og:image" content="https://starkstudio.vn/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://starkstudio.vn/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="S.T.A.R.K Digital Studio — Kiến Tạo Sản Phẩm Số &amp; Trải Nghiệm Đẳng Cấp" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
 
-  <!-- Twitter -->
+  <!-- 7. Twitter (X) Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="S.T.A.R.K — Digital Design & Creative Engineering" />
-  <meta name="twitter:image" content="/logo.jpeg" />
+  <meta name="twitter:url" content="https://starkstudio.vn/" />
+  <meta name="twitter:title" content="S.T.A.R.K — Digital Studio &amp; Creative Engineering" />
+  <meta name="twitter:description"
+    content="Studio thiết kế UI/UX độc bản, phát triển web app hiệu năng cao và 3D tương tác thời gian thực." />
+  <meta name="twitter:image" content="https://starkstudio.vn/og-image.jpg" />
+  <meta name="twitter:image:alt" content="S.T.A.R.K Digital Studio Brand Artwork" />
 
-  <!-- Google Fonts: Space Grotesk (Display mạnh), Be Vietnam Pro (Body tiếng Việt), JetBrains Mono (Kỹ thuật) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 8. Favicons, Touch Icons & PWA Web Manifest (Optimized for Core Web Vitals) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0B10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="S.T.A.R.K" />
+
+  <!-- 9. Performance Preconnect & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" />
+
+  <!-- 10. Schema.org Knowledge Graph Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://starkstudio.vn/#website",
+        "url": "https://starkstudio.vn/",
+        "name": "S.T.A.R.K Digital Studio",
+        "description": "Studio thiết kế UI/UX độc bản, phát triển web app hiệu năng cao và 3D WebGL tương tác.",
+        "publisher": {
+          "@id": "https://starkstudio.vn/#organization"
+        },
+        "inLanguage": "vi-VN"
+      },
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://starkstudio.vn/#organization",
+        "name": "S.T.A.R.K Digital Studio",
+        "alternateName": "STARK Studio",
+        "url": "https://starkstudio.vn/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://starkstudio.vn/#logo",
+          "url": "https://starkstudio.vn/logo-512.png",
+          "contentUrl": "https://starkstudio.vn/logo-512.png",
+          "width": 512,
+          "height": 512,
+          "caption": "S.T.A.R.K Digital Studio Logo"
+        },
+        "image": "https://starkstudio.vn/og-image.jpg",
+        "description": "S.T.A.R.K là digital studio chuyên nghiệp chuyên thiết kế và phát triển website biểu tượng, sản phẩm số, hệ thống thương mại điện tử và trải nghiệm 3D tương tác cao cấp.",
+        "telephone": "+84845663357",
+        "email": "contact@starkstudio.vn",
+        "priceRange": "$$$",
+        "currenciesAccepted": "VND, USD",
+        "paymentAccepted": "Cash, Credit Card, Bank Transfer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Thành phố Hồ Chí Minh",
+          "addressRegion": "Hồ Chí Minh",
+          "addressCountry": "VN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 10.7769,
+          "longitude": 106.7009
+        },
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Vietnam"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Global"
+          }
+        ],
+        "sameAs": [
+          "https://zalo.me/0845663357",
+          "https://instagram.com",
+          "https://behance.net",
+          "https://linkedin.com",
+          "https://github.com",
+          "https://awwwards.com"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Dịch Vụ Thiết Kế & Kỹ Thuật Số S.T.A.R.K",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Chiến Lược Số & Định Vị Trải Nghiệm",
+                "description": "Phân tích hành vi khách hàng cao cấp, xác lập mục tiêu thương mại và phác thảo kiến trúc thông tin chuẩn xác."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Thiết Kế UX / UI Chuyên Sâu",
+                "description": "Thiết kế hệ thống giao diện tinh xảo, phân cấp thông tin khoa học và hệ thống Design System hoàn chỉnh đạt chuẩn WCAG AA."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Thiết Kế & Phát Triển Website Biểu Tượng",
+                "description": "Xây dựng website chuẩn quốc tế bằng Next.js, TypeScript và Headless CMS, tối ưu Core Web Vitals tốc độ tải dưới 1.2s."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Lập Trình Sáng Tạo & Hiệu Ứng Nâng Cao",
+                "description": "Biến website thành trải nghiệm cảm xúc độc nhất với GSAP, Framer Motion và Canvas 60fps mượt mà."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Thương Mại Điện Tử May Đo & Hiệu Năng Cao",
+                "description": "Phát triển cửa hàng trực tuyến cao cấp trên nền tảng Headless Shopify, tối ưu hóa tỷ lệ chuyển đổi."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Thiết Kế Sản Phẩm Số & SaaS Nâng Cao",
+                "description": "Thiết kế và xây dựng ứng dụng web phức tạp, trang quản trị Dashboard tối ưu năng suất làm việc."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Trải Nghiệm 3D Không Gian & WebGL",
+                "description": "Tích hợp mô hình 3D tương tác thời gian thực trên trình duyệt sử dụng Three.js và shader GLSL."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Nghệ Thuật Chuyển Động & Tương Tác Số",
+                "description": "Chế tác vi tương tác và chuyển động giao diện đẳng cấp, mang lại cá tính độc bản cho thương hiệu."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://starkstudio.vn/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "S.T.A.R.K có nhận dự án nhỏ hoặc landing page không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Có. Chúng tôi nhận dự án ở mọi quy mô, từ landing page cho chiến dịch đến hệ thống website phức tạp. Mỗi dự án đều được tiếp cận với cùng mức độ chỉn chu về thiết kế và kỹ thuật."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Chi phí cho một dự án website trung bình là bao nhiêu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chi phí phụ thuộc vào quy mô, số lượng trang, tính năng và mức độ tùy biến. Chúng tôi sẽ trao đổi chi tiết về yêu cầu của bạn trước khi đưa ra báo giá cụ thể. Liên hệ để nhận tư vấn miễn phí."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Thời gian hoàn thành một dự án mất bao lâu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tùy vào quy mô: Landing page từ 1-2 tuần, website doanh nghiệp từ 4-8 tuần, digital product phức tạp từ 2-4 tháng. Chúng tôi luôn thống nhất timeline cụ thể trước khi bắt đầu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Các dự án trên website có phải là dự án thực của khách hàng không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Phần lớn các dự án trưng bày hiện tại là concept project — được thiết kế và phát triển đầy đủ để trình diễn năng lực studio. Mỗi concept project đều được đánh dấu rõ ràng."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "S.T.A.R.K có cung cấp dịch vụ bảo trì sau khi bàn giao không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Có. Chúng tôi cung cấp gói bảo trì và hỗ trợ kỹ thuật sau khi bàn giao, bao gồm sửa lỗi, cập nhật nội dung và tối ưu hiệu năng theo thỏa thuận."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quy trình làm việc với S.T.A.R.K như thế nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quy trình 6 bước: Tìm hiểu & Phân tích → Chiến lược & Kiến trúc → Thiết kế → Phát triển → Kiểm thử & Tối ưu → Bàn giao & Hỗ trợ. Khách hàng luôn nắm rõ tiến độ ở từng giai đoạn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "S.T.A.R.K sử dụng công nghệ gì?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chúng tôi sử dụng React, Next.js, TypeScript cho frontend; Three.js và GLSL shaders cho 3D/WebGL; GSAP và Framer Motion cho animation; và các nền tảng headless CMS, Shopify cho e-commerce."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tôi có sở hữu toàn bộ source code sau khi bàn giao không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Có. Khách hàng sở hữu 100% mã nguồn, tài liệu thiết kế và tất cả tài nguyên liên quan sau khi thanh toán đầy đủ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Làm thế nào để bắt đầu một dự án với S.T.A.R.K?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bấm nút 'BẮT ĐẦU DỰ ÁN' trên website hoặc nhắn tin qua Zalo (0845.663.357) mô tả ngắn về dự án của bạn. Đội ngũ S.T.A.R.K sẽ trao đổi trực tiếp và tư vấn giải pháp phù hợp nhất hoàn toàn miễn phí."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://starkstudio.vn/#portfolio",
+        "name": "Tác Phẩm Tiêu Biểu — S.T.A.R.K Digital Studio",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "AETHER — Autonomous Mobility Platform",
+              "description": "Nền tảng trải nghiệm số cho thương hiệu xe điện tự hành tương lai.",
+              "url": "https://starkstudio.vn/#work"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "AURA — Haute Couture Maison Paris",
+              "description": "Website thương mại điện tử xa xỉ phong cách Editorial Magazine.",
+              "url": "https://starkstudio.vn/#work"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "MONOLITH — Spatial Architecture Atelier",
+              "description": "Website kiến trúc tối giản với không gian 3D tương tác tương quan.",
+              "url": "https://starkstudio.vn/#work"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "NOVA — Next-Gen Quantitative Financial Terminal",
+              "description": "Dashboard tài chính định lượng với biểu đồ real-time mượt mà.",
+              "url": "https://starkstudio.vn/#work"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <!-- 11. Search Engine Crawler & No-JS Fallback (Semantic SSR Shell) -->
+  <noscript>
+    <div style="font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; color: #111; line-height: 1.6;">
+      <h1>S.T.A.R.K — Digital Design &amp; Creative Engineering Studio</h1>
+      <p>
+        S.T.A.R.K là digital studio chuyên nghiệp hàng đầu tại Việt Nam, chuyên sâu về thiết kế giao diện UI/UX độc bản,
+        phát triển website biểu tượng doanh nghiệp, giải pháp thương mại điện tử headless và trải nghiệm tương tác 3D WebGL thời gian thực.
+      </p>
+
+      <h2>Dịch Vụ Cốt Lõi</h2>
+      <ul>
+        <li><strong>Chiến Lược Số &amp; Định Vị:</strong> Kiến trúc thông tin, bản đồ trải nghiệm và chiến lược chuyển đổi số.</li>
+        <li><strong>Thiết Kế UX / UI Chuyên Sâu:</strong> Nguyên mẫu độ phân giải cao, Design System đa nền tảng chuẩn WCAG AA.</li>
+        <li><strong>Thiết Kế &amp; Phát Triển Website Biểu Tượng:</strong> Website tùy biến 100% bằng Next.js, TypeScript và Headless CMS, tải nhanh dưới 1.2s.</li>
+        <li><strong>Lập Trình Sáng Tạo &amp; WebGL:</strong> Trải nghiệm 3D tương tác 60fps với Three.js và GLSL shaders.</li>
+        <li><strong>Thương Mại Điện Tử May Đo:</strong> Headless Shopify tối ưu hóa tỷ lệ chuyển đổi đơn hàng.</li>
+        <li><strong>Sản Phẩm Số &amp; SaaS:</strong> Giao diện phần mềm SaaS trực quan, Dashboard dữ liệu chuyên sâu.</li>
+      </ul>
+
+      <h2>Dự Án Tiêu Biểu</h2>
+      <ul>
+        <li><strong>AETHER Mobility:</strong> Nền tảng số thế hệ mới cho dòng xe điện tự hành tương lai (WebGL &amp; 3D Configurator).</li>
+        <li><strong>AURA Maison Paris:</strong> Cửa hàng trực tuyến haute couture phong cách Editorial Magazine.</li>
+        <li><strong>MONOLITH Spatial:</strong> Website kiến trúc tối giản và thư viện không gian 3D tương tác.</li>
+        <li><strong>NOVA Financial:</strong> Terminal tài chính định lượng với biểu đồ real-time tốc độ cao.</li>
+      </ul>
+
+      <h2>Câu Hỏi Thường Gặp (FAQ)</h2>
+      <dl>
+        <dt><strong>S.T.A.R.K có nhận dự án nhỏ hoặc landing page không?</strong></dt>
+        <dd>Có. Chúng tôi nhận dự án ở mọi quy mô từ landing page đến hệ thống số phức tạp với cùng sự chỉn chu cao độ.</dd>
+        <dt><strong>Thời gian hoàn thành dự án là bao lâu?</strong></dt>
+        <dd>Landing page từ 1-2 tuần, website doanh nghiệp từ 4-8 tuần, sản phẩm số phức tạp từ 2-4 tháng.</dd>
+        <dt><strong>Khách hàng có sở hữu mã nguồn sau bàn giao không?</strong></dt>
+        <dd>Có. Khách hàng sở hữu 100% mã nguồn, file thiết kế và tài nguyên sau khi nghiệm thu thanh toán.</dd>
+      </dl>
+
+      <h2>Liên Hệ &amp; Tư Vấn Dự Án</h2>
+      <p>
+        Hotline / Zalo (24/7): <strong>0845.663.357</strong><br />
+        Website chính thức: <a href="https://starkstudio.vn/">https://starkstudio.vn/</a><br />
+        Zalo Chat: <a href="https://zalo.me/0845663357">Nhắn tin Zalo với S.T.A.R.K</a>
+      </p>
+    </div>
+  </noscript>
+
+  <!-- React Root -->
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

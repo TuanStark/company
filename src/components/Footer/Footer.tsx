@@ -52,8 +52,12 @@ export const Footer: React.FC = () => {
               }}
             >
               <img
-                src="/logo.jpeg"
-                alt="S.T.A.R.K Logo"
+                src="/logo-thumb.png"
+                alt="S.T.A.R.K Digital Studio Logo"
+                width={36}
+                height={36}
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '36px',
                   height: '36px',
