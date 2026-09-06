@@ -52,11 +52,13 @@ export const StudioSnapshot: React.FC = () => {
         {/* Metrics Row — Counter animation */}
         <div
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
             justifyContent: 'center',
-            gap: 'clamp(2.5rem, 6vw, 5rem)',
-            marginBottom: '2.5rem',
+            alignItems: 'center',
+            gap: 'clamp(1.5rem, 4vw, 4rem)',
+            maxWidth: '820px',
+            margin: '0 auto 2.5rem auto',
           }}
         >
           {metrics.map((m, idx) => (

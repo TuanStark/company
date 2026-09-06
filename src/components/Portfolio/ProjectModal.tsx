@@ -67,7 +67,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          padding: 'clamp(10px, 3vh, 32px) clamp(10px, 2vw, 24px)',
+          padding: 'clamp(8px, 1.5vh, 24px) clamp(8px, 2vw, 20px)',
           overflow: 'hidden',
         }}
         onClick={(e) => {
@@ -86,10 +86,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           style={{
             width: '100%',
             maxWidth: '920px',
-            maxHeight: '92vh',
+            maxHeight: '94dvh',
             height: '100%',
             backgroundColor: '#FFFFFF',
-            borderRadius: '24px',
+            borderRadius: 'clamp(14px, 2vw, 24px)',
             border: '1px solid rgba(255, 255, 255, 0.12)',
             boxShadow: '0 30px 90px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0,0,0,0.06)',
             display: 'flex',

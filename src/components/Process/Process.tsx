@@ -109,6 +109,7 @@ export const Process: React.FC = () => {
         >
           {/* Vertical connecting line — stroke draw animation */}
           <div
+            className="process-timeline-line"
             style={{
               position: 'absolute',
               left: '50%',
@@ -120,16 +121,6 @@ export const Process: React.FC = () => {
               transition: 'height 2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
             }}
           />
-
-          {/* Mobile: line on left side */}
-          <style>{`
-            @media (max-width: 768px) {
-              .process-timeline-line { left: 20px !important; transform: none !important; }
-              .process-node { margin-left: 50px !important; }
-              .process-dot { left: 20px !important; transform: translateX(-50%) !important; }
-              .process-node-wrapper { flex-direction: column !important; }
-            }
-          `}</style>
 
           {/* Timeline nodes */}
           {steps.map((step, idx) => {

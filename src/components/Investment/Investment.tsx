@@ -170,8 +170,8 @@ export const Investment: React.FC = () => {
           ref={gridRef}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '1.25rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+            gap: 'clamp(1rem, 2vw, 1.25rem)',
             alignItems: 'stretch',
             marginBottom: '2rem',
           }}
@@ -184,7 +184,7 @@ export const Investment: React.FC = () => {
                 style={{
                   backgroundColor: isPopular ? '#FFFFFF' : 'var(--color-card)',
                   borderRadius: '12px',
-                  padding: '1.75rem 1.4rem',
+                  padding: 'clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.15rem, 2vw, 1.4rem)',
                   border: isPopular ? '2px solid var(--color-accent)' : '1px solid var(--color-border)',
                   boxShadow: isPopular
                     ? '0 16px 36px rgba(49, 92, 255, 0.12)'
@@ -195,9 +195,9 @@ export const Investment: React.FC = () => {
                   position: 'relative',
                   opacity: isGridInView ? 1 : 0,
                   transform: isGridInView
-                    ? 'translateX(0) rotate(0deg) translateY(0)'
-                    : `translateX(${(idx - 1.5) * -60}px) rotate(${(idx - 1.5) * -3}deg) translateY(20px)`,
-                  transition: `opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + idx * 0.1}s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) ${0.15 + idx * 0.1}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+                    ? 'translateY(0) scale(1)'
+                    : 'translateY(30px) scale(0.97)',
+                  transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.08}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.1 + idx * 0.08}s, box-shadow 0.3s ease, border-color 0.3s ease`,
                 }}
                 whileHover={{
                   translateY: -4,

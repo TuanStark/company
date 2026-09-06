@@ -610,8 +610,8 @@ const CaseStudyRow: React.FC<{ data: CaseStudyData; index: number }> = ({ data }
                 03. Bảng Đo Lường Hiệu Năng & Kết Quả Thực Tế
               </span>
 
-              <div style={{ border: '1px solid rgba(255, 255, 255, 0.12)', overflow: 'hidden' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
+              <div className="responsive-table-wrapper">
+                <table style={{ minWidth: '540px', width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
                   <thead>
                     <tr style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', borderBottom: '1px solid rgba(255, 255, 255, 0.12)' }}>
                       <th style={{ padding: '10px 14px', color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>CHỈ SỐ</th>

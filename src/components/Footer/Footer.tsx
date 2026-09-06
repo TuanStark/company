@@ -29,8 +29,8 @@ export const Footer: React.FC = () => {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '3rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+            gap: 'clamp(2rem, 3.5vw, 3rem)',
             paddingBottom: '3.5rem',
             borderBottom: '1px solid rgba(243, 243, 239, 0.08)',
           }}

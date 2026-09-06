@@ -40,6 +40,7 @@ export const HeroObject: React.FC = () => {
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!isVisibleRef.current) return;
+      if (window.matchMedia('(pointer: coarse)').matches) return;
       const { innerWidth, innerHeight } = window;
       mouseX.set((e.clientX / innerWidth) - 0.5);
       mouseY.set((e.clientY / innerHeight) - 0.5);
@@ -55,6 +56,7 @@ export const HeroObject: React.FC = () => {
   return (
     <div
       ref={containerRef}
+      className="hero-object-container"
       style={{
         position: 'absolute',
         top: 0,
@@ -118,6 +120,7 @@ export const HeroObject: React.FC = () => {
 
       {/* 2. Interactive 3D Digital Web Studio Stage */}
       <div
+        className="hero-object-stage"
         style={{
           position: 'relative',
           width: '100%',

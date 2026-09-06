@@ -53,29 +53,32 @@ export const LabSandboxModal: React.FC<LabSandboxModalProps> = ({ experiment, on
           style={{
             width: '100%',
             maxWidth: '1000px',
+            maxHeight: '92dvh',
             backgroundColor: '#111111',
-            borderRadius: '24px',
+            borderRadius: 'clamp(14px, 2vw, 24px)',
             border: '1px solid rgba(243, 243, 239, 0.15)',
             color: '#F3F3EF',
-            overflow: 'hidden',
+            overflowY: 'auto',
+            WebkitOverflowScrolling: 'touch',
             boxShadow: '0 30px 90px rgba(0, 0, 0, 0.5)',
           }}
         >
           {/* Header */}
           <div
             style={{
-              padding: '1.75rem 2rem',
+              padding: 'clamp(1rem, 2vw, 1.75rem) clamp(1.25rem, 2.5vw, 2rem)',
               borderBottom: '1px solid rgba(243, 243, 239, 0.1)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
+              gap: '1rem',
             }}
           >
             <div>
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: '#2457FF', letterSpacing: '0.12em' }}>
                 PHÒNG THÍ NGHIỆM SANDBOX // {experiment.category}
               </span>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 700, marginTop: '4px' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.2rem, 2.5vw, 1.75rem)', fontWeight: 700, marginTop: '4px' }}>
                 {experiment.title}
               </h2>
             </div>
@@ -96,6 +99,7 @@ export const LabSandboxModal: React.FC<LabSandboxModalProps> = ({ experiment, on
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexShrink: 0,
               }}
               className="interactive"
               data-cursor="ĐÓNG"
@@ -107,7 +111,7 @@ export const LabSandboxModal: React.FC<LabSandboxModalProps> = ({ experiment, on
           {/* Sandbox Stage */}
           <div
             style={{
-              height: '380px',
+              height: 'clamp(220px, 35vh, 380px)',
               width: '100%',
               backgroundColor: '#0A0A0C',
               position: 'relative',

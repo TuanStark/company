@@ -19,14 +19,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
       id="hero"
       style={{
         position: 'relative',
-        height: '100vh',
-        minHeight: '680px',
-        maxHeight: '1080px',
+        minHeight: 'clamp(580px, 100dvh, 1080px)',
         width: '100%',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        paddingTop: 'clamp(5.5rem, 11vh, 7.5rem)',
+        paddingTop: 'clamp(5rem, 10vh, 7.5rem)',
         paddingBottom: 'clamp(1.25rem, 2.5vh, 2rem)',
         backgroundColor: '#0A0B10',
         color: '#F4F4F6',

@@ -280,20 +280,30 @@ export const Portfolio: React.FC = () => {
             ref={gridRef}
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-              gap: '1.75rem',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
+              gap: 'clamp(1rem, 2.5vw, 1.75rem)',
               alignItems: 'stretch',
             }}
           >
+            <style>{`
+              .portfolio-card-first {
+                grid-column: span 1;
+              }
+              @media (min-width: 1024px) {
+                .portfolio-card-first {
+                  grid-column: span 2;
+                }
+              }
+            `}</style>
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
                 <div
                   key={project.id}
+                  className={idx === 0 ? 'portfolio-card-first' : undefined}
                   style={{
                     opacity: isGridInView ? 1 : 0,
                     transform: isGridInView ? 'translateY(0)' : 'translateY(50px)',
                     transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.06 + (idx % 3) * 0.12 + Math.floor(idx / 3) * 0.08}s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${0.06 + (idx % 3) * 0.12 + Math.floor(idx / 3) * 0.08}s`,
-                    gridColumn: idx === 0 ? 'span 2' : 'span 1',
                   }}
                 >
                   <ProjectCard

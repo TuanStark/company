@@ -100,6 +100,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNav
                 S.T.A.R.K<span style={{ color: '#2457FF' }}>®</span>
               </span>
               <span
+                className="hide-on-mobile"
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.75rem',
@@ -147,10 +148,10 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({ isOpen, onClose, onNav
             style={{
               flex: 1,
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '4rem',
-              paddingTop: '3rem',
-              paddingBottom: '3rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+              gap: 'clamp(2rem, 4vw, 4rem)',
+              paddingTop: 'clamp(1.5rem, 3vw, 3rem)',
+              paddingBottom: 'clamp(1.5rem, 3vw, 3rem)',
               alignItems: 'center',
             }}
           >

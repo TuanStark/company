@@ -68,7 +68,9 @@ export const Navbar: React.FC = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: isScrolled ? '9px 20px' : '11px 24px',
+              padding: isScrolled
+                ? 'clamp(7px, 1.5vw, 9px) clamp(12px, 2.5vw, 20px)'
+                : 'clamp(8px, 2vw, 11px) clamp(14px, 3vw, 24px)',
               borderRadius: '100px',
               backgroundColor: isScrolled
                 ? 'rgba(244, 243, 239, 0.94)'
@@ -97,6 +99,7 @@ export const Navbar: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
+                minHeight: '36px',
               }}
             >
               <img
@@ -107,8 +110,8 @@ export const Navbar: React.FC = () => {
                 loading="eager"
                 decoding="async"
                 style={{
-                  width: '28px',
-                  height: '28px',
+                  width: '26px',
+                  height: '26px',
                   borderRadius: '6px',
                   objectFit: 'cover',
                   display: 'block',
@@ -119,8 +122,9 @@ export const Navbar: React.FC = () => {
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontWeight: 800,
-                  fontSize: '1.25rem',
+                  fontSize: 'clamp(1.05rem, 3.5vw, 1.25rem)',
                   letterSpacing: '0.01em',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 S.T.A.R.K<span style={{ color: 'var(--color-accent)' }}>®</span>

@@ -215,12 +215,9 @@ export const CapabilitiesSection: React.FC = () => {
           ref={panelRef}
           className="capabilities-panel"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'clamp(220px, 30%, 340px) 1fr',
             gap: 0,
-            minHeight: '480px',
             border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '10px',
+            borderRadius: '12px',
             overflow: 'hidden',
             backgroundColor: 'rgba(18, 18, 20, 0.6)',
             opacity: isPanelInView ? 1 : 0,
@@ -229,15 +226,7 @@ export const CapabilitiesSection: React.FC = () => {
           }}
         >
           {/* ── Left: Tab Navigation ── */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              borderRight: '1px solid rgba(255, 255, 255, 0.06)',
-              backgroundColor: 'rgba(14, 14, 16, 0.8)',
-              position: 'relative',
-            }}
-          >
+          <div className="capabilities-tab-list">
             {domainsData.map((domain, idx) => {
               const isActive = activeTab === idx;
               const IconComp = domain.icon;
@@ -247,6 +236,7 @@ export const CapabilitiesSection: React.FC = () => {
                   key={domain.id}
                   onClick={() => handleTabClick(idx)}
                   onMouseEnter={handleTabHover}
+                  className="capabilities-tab-btn"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -361,6 +351,7 @@ export const CapabilitiesSection: React.FC = () => {
 
             {/* Bottom status bar */}
             <div
+              className="capabilities-status-bar"
               style={{
                 marginTop: 'auto',
                 padding: 'clamp(0.75rem, 1vw, 1rem) clamp(1rem, 1.5vw, 1.5rem)',
@@ -394,6 +385,7 @@ export const CapabilitiesSection: React.FC = () => {
 
           {/* ── Right: Content Panel ── */}
           <div
+            className="capabilities-content-panel"
             style={{
               padding: 'clamp(1.5rem, 2.5vw, 2.5rem)',
               position: 'relative',

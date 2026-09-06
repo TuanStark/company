@@ -99,9 +99,9 @@ export const Contact: React.FC = () => {
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
-            gap: '2rem',
-            marginBottom: '4rem',
-            paddingTop: '3rem',
+            gap: 'clamp(1rem, 2.5vw, 2rem)',
+            marginBottom: 'clamp(2.5rem, 5vw, 4rem)',
+            paddingTop: 'clamp(1.75rem, 3vw, 3rem)',
             opacity: isInView ? 1 : 0,
             transform: isInView ? 'translateY(0)' : 'translateY(25px)',
             transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s',
@@ -131,8 +131,8 @@ export const Contact: React.FC = () => {
             style={{
               backgroundColor: 'var(--color-accent)',
               color: '#FFFFFF',
-              padding: '16px 36px',
-              fontSize: '0.875rem',
+              padding: 'clamp(13px, 2vw, 16px) clamp(22px, 3vw, 36px)',
+              fontSize: 'clamp(0.8125rem, 1.5vw, 0.875rem)',
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
@@ -154,18 +154,18 @@ export const Contact: React.FC = () => {
             data-cursor="NHẮN ZALO"
             style={{
               color: '#F3F3EF',
-              fontSize: 'clamp(1.1rem, 2vw, 1.45rem)',
+              fontSize: 'clamp(0.925rem, 2vw, 1.45rem)',
               fontWeight: 600,
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '10px',
+              gap: '8px',
               transition: 'color 0.25s ease',
             }}
             onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--color-accent)')}
             onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.color = '#F3F3EF')}
           >
-            <MessageCircle size={22} color="var(--color-accent)" />
+            <MessageCircle size={20} color="var(--color-accent)" />
             <span>NHẮN ZALO: 0845.663.357 (24/7)</span>
           </a>
         </div>

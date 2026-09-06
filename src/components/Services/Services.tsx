@@ -83,9 +83,11 @@ export const Services: React.FC = () => {
               display: none;
             }
             .services-mobile-scroll {
-              display: flex;
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+              gap: 1rem;
             }
-            @media (min-width: 900px) {
+            @media (min-width: 1024px) {
               .services-radial-container {
                 display: block;
               }
@@ -272,31 +274,25 @@ export const Services: React.FC = () => {
             />
           </div>
 
-          {/* Mobile: Horizontal scrollable chips */}
+          {/* Mobile: Responsive card grid */}
           <div
             className="services-mobile-scroll"
             style={{
-              overflowX: 'auto',
-              gap: '0.75rem',
+              gap: '1rem',
               paddingBottom: '1rem',
-              scrollbarWidth: 'none',
             }}
           >
-            <style>{`
-              .services-mobile-scroll::-webkit-scrollbar { display: none; }
-            `}</style>
             {services.map((service, idx) => {
               const IconComp = service.icon;
               return (
                 <div
                   key={service.title}
                   style={{
-                    flexShrink: 0,
                     backgroundColor: 'var(--color-card)',
                     borderRadius: '10px',
-                    padding: '1rem 1.25rem',
+                    padding: '1.25rem',
                     border: '1px solid var(--color-border)',
-                    width: '240px',
+                    width: '100%',
                     opacity: isInView ? 1 : 0,
                     transform: isInView ? 'translateY(0)' : 'translateY(20px)',
                     transition: `opacity 0.5s ease ${0.05 + idx * 0.04}s, transform 0.5s ease ${0.05 + idx * 0.04}s`,

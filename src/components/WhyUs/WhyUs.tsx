@@ -126,7 +126,7 @@ const AccordionRow: React.FC<{
 
       {/* Expandable content */}
       <div ref={accordion.contentRef} style={accordion.contentStyle}>
-        <div style={{ paddingLeft: '52px', paddingBottom: '1.25rem', paddingRight: '1rem' }}>
+        <div className="why-us-accordion-inner" style={{ paddingLeft: '52px', paddingBottom: '1.25rem', paddingRight: '1rem' }}>
           <p
             style={{
               fontSize: '0.875rem',
@@ -200,16 +200,9 @@ export const WhyUs: React.FC = () => {
     >
       <div className="stark-container">
         {/* Asymmetric layout: Sticky heading left (1/3), Accordion right (2/3) */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(280px, 1fr) minmax(320px, 2fr)',
-            gap: 'clamp(2.5rem, 5vw, 5rem)',
-            alignItems: 'start',
-          }}
-        >
+        <div className="why-us-grid">
           {/* Left: Sticky heading — Vertical clip reveal (unique to this section) */}
-          <div style={{ position: 'sticky', top: '120px' }}>
+          <div className="why-us-sticky-header">
             <h2
               ref={headingReveal.ref as React.RefObject<HTMLHeadingElement>}
               style={{
