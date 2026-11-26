@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { MenuOverlay } from './MenuOverlay';
 import { sound } from '../../utils/sound';
 
@@ -176,43 +176,13 @@ export const Navbar: React.FC = () => {
               })}
             </div>
 
-            {/* Right Actions: Quick Zalo consultation + Primary CTA */}
+            {/* Right Actions: Single Clean Primary CTA + Mobile Menu Toggle */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              {/* Quick Contact / Zalo Consultation link */}
-              <a
-                href="https://zalo.me/0845663357"
-                target="_blank"
-                rel="noreferrer"
-                className="desktop-contact-btn interactive"
-                data-cursor="NHẮN ZALO"
-                style={{
-                  display: 'none',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.75rem',
-                  fontWeight: 600,
-                  color: '#444448',
-                  textDecoration: 'none',
-                  padding: '7px 12px',
-                  borderRadius: '100px',
-                  border: '1px solid rgba(20, 20, 22, 0.08)',
-                  transition: 'all 0.25s ease',
-                }}
-              >
-                <style>{`
-                  @media (min-width: 1200px) {
-                    .desktop-contact-btn { display: inline-flex !important; }
-                  }
-                  .desktop-contact-btn:hover {
-                    border-color: var(--color-accent) !important;
-                    color: var(--color-accent) !important;
-                  }
-                `}</style>
-                <MessageCircle size={13} color="var(--color-accent)" />
-                <span>TƯ VẤN ZALO</span>
-              </a>
-
+              <style>{`
+                @media (min-width: 992px) {
+                  .mobile-nav-toggle { display: none !important; }
+                }
+              `}</style>
               {/* Main CTA Button — Direct Zalo consultation */}
               <a
                 href="https://zalo.me/0845663357"
@@ -247,7 +217,7 @@ export const Navbar: React.FC = () => {
                     box-shadow: 0 6px 18px rgba(49, 92, 255, 0.35) !important;
                   }
                 `}</style>
-                <span>BÁO GIÁ & TƯ VẤN</span>
+                <span>TRAO ĐỔI DỰ ÁN</span>
                 <ArrowUpRight size={14} />
               </a>
 
@@ -257,7 +227,7 @@ export const Navbar: React.FC = () => {
                   sound.playClick();
                   setIsMenuOpen(!isMenuOpen);
                 }}
-                className="interactive"
+                className="mobile-nav-toggle interactive"
                 aria-label="Menu"
                 style={{
                   background: 'transparent',
@@ -276,7 +246,6 @@ export const Navbar: React.FC = () => {
                 }}
               >
                 {isMenuOpen ? <X size={15} /> : <Menu size={15} />}
-                <span style={{ display: 'none' }} className="mobile-menu-text">MENU</span>
               </button>
             </div>
           </nav>

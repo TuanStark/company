@@ -132,47 +132,12 @@ const AccordionRow: React.FC<{
               fontSize: '0.875rem',
               color: '#94A3B8',
               lineHeight: 1.65,
-              margin: '0 0 1rem 0',
+              margin: 0,
               maxWidth: '500px',
             }}
           >
             {item.desc}
           </p>
-
-          {/* Animated progress bar — unique visual element */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                flex: 1,
-                height: '3px',
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                borderRadius: '2px',
-                overflow: 'hidden',
-                maxWidth: '200px',
-              }}
-            >
-              <div
-                style={{
-                  height: '100%',
-                  width: isOpen ? `${item.strength}%` : '0%',
-                  backgroundColor: 'var(--color-accent)',
-                  borderRadius: '2px',
-                  transition: 'width 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s',
-                }}
-              />
-            </div>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.65rem',
-                color: 'var(--color-accent)',
-                fontWeight: 700,
-                minWidth: '28px',
-              }}
-            >
-              {item.strength}%
-            </span>
-          </div>
         </div>
       </div>
     </div>

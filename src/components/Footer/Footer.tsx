@@ -118,15 +118,14 @@ export const Footer: React.FC = () => {
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {[
-                { id: 'work', label: 'DỰ ÁN // 10 TÁC PHẨM ĐIỂN HÌNH' },
-                { id: 'services', label: 'DỊCH VỤ // 8 LĨNH VỰC CỐT LÕI' },
-                { id: 'capabilities', label: 'NĂNG LỰC // 4 TRỤ CỘT CHUYÊN MÔN' },
-                { id: 'why-us', label: 'SỰ KHÁC BIỆT // THIẾT KẾ CÓ MỤC TIÊU' },
-                { id: 'process', label: 'QUY TRÌNH // 6 GIAI ĐOẠN MINH BẠCH' },
-                { id: 'tech-stack', label: 'CÔNG NGHỆ // KỸ THUẬT & ĐIỆN TOÁN BIÊN' },
-                { id: 'studio', label: 'STUDIO // TRIẾT LÝ & ĐỘI NGŨ' },
-                { id: 'lab', label: 'LAB // PHÒNG THỬ NGHIỆM SÁNG TẠO' },
-                { id: 'contact', label: 'LIÊN HỆ // KHỞI ĐỘNG DỰ ÁN' },
+                { id: 'work', label: 'Dự án tiêu biểu (10 tác phẩm)' },
+                { id: 'services', label: 'Dịch vụ cốt lõi' },
+                { id: 'capabilities', label: 'Năng lực chuyên môn' },
+                { id: 'why-us', label: 'Sự khác biệt của S.T.A.R.K' },
+                { id: 'process', label: 'Quy trình 6 giai đoạn' },
+                { id: 'studio', label: 'Triết lý & Đội ngũ' },
+                { id: 'lab', label: 'Phòng thử nghiệm sáng tạo' },
+                { id: 'contact', label: 'Liên hệ & Khởi động dự án' },
               ].map((link) => (
                 <button
                   key={link.id}

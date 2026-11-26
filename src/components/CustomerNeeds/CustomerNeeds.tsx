@@ -18,7 +18,7 @@ const needs = [
     desc: 'Biến sản phẩm thành trải nghiệm mua sắm khác biệt. Giỏ hàng, thanh toán tự động, quản lý kho thông minh.',
     tags: ['Bán hàng', 'Giỏ hàng', 'Thanh toán'],
     icon: ShoppingBag,
-    accent: '#10B981',
+    accent: '#315CFF',
   },
   {
     id: 'product',
@@ -26,7 +26,7 @@ const needs = [
     desc: 'Thiết kế và phát triển dashboard, SaaS, platform với trải nghiệm dữ liệu trực quan.',
     tags: ['Dashboard', 'SaaS', 'Platform'],
     icon: BarChart3,
-    accent: '#8B5CF6',
+    accent: '#315CFF',
   },
   {
     id: 'webapp',
@@ -34,7 +34,7 @@ const needs = [
     desc: 'Xây dựng hệ thống web theo nhu cầu vận hành: quản lý, booking, CRM với logic nghiệp vụ riêng.',
     tags: ['Quản lý', 'Booking', 'CRM'],
     icon: Settings,
-    accent: '#F59E0B',
+    accent: '#315CFF',
   },
   {
     id: 'interactive',
@@ -42,7 +42,7 @@ const needs = [
     desc: '3D, WebGL, motion và những trải nghiệm web mang tính trình diễn vượt giới hạn trình duyệt.',
     tags: ['3D', 'WebGL', 'Motion'],
     icon: Boxes,
-    accent: '#EC4899',
+    accent: '#315CFF',
   },
 ];
 

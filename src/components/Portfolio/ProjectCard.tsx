@@ -18,19 +18,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  const getAccentColor = (cat: string) => {
-    switch (cat) {
-      case '3D / WEBGL':
-        return '#315CFF';
-      case 'THƯƠNG MẠI ĐIỆN TỬ':
-        return '#D946EF';
-      case 'SẢN PHẨM SỐ':
-        return '#06B6D4';
-      case 'THIẾT KẾ WEB':
-        return '#10B981';
-      default:
-        return '#F59E0B';
-    }
+  const getAccentColor = (_cat: string) => {
+    return '#315CFF';
   };
 
   const accentColor = getAccentColor(project.categoryTag);

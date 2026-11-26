@@ -37,7 +37,7 @@ const pricingTiers: PricingTier[] = [
     id: 'business',
     number: '02',
     name: 'WEB DOANH NGHIỆP',
-    badge: 'PHỔ BIẾN NHẤT ⭐',
+    badge: 'ĐỀ XUẤT',
     isPopular: true,
     price: '5.000.000',
     priceUnit: 'đ',

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ShieldCheck, Zap, Smartphone } from 'lucide-react';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { HeroObject } from './HeroObject';
 import { sound } from '../../utils/sound';
 import { useMagneticHover } from '../../hooks/useScrollReveal';
@@ -24,14 +24,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        paddingTop: 'clamp(5rem, 10vh, 7.5rem)',
+        paddingTop: 'clamp(5.5rem, 11vh, 8rem)',
         paddingBottom: 'clamp(1.25rem, 2.5vh, 2rem)',
         backgroundColor: '#0A0B10',
         color: '#F4F4F6',
         overflow: 'hidden',
       }}
     >
-      {/* 3D Web Studio Workspace Visual & Glowing Ambient Flares */}
+      {/* Interactive 3D Studio Showcase */}
       <HeroObject />
 
       {/* Main Content */}
@@ -48,46 +48,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
           pointerEvents: 'none',
         }}
       >
-        <div style={{ maxWidth: '680px', pointerEvents: 'auto' }}>
-          {/* Status Indicator — slide in from left */}
-          <div
-            style={{
-              marginBottom: '1.5rem',
-              opacity: isInView ? 1 : 0,
-              transform: isInView ? 'translateX(0)' : 'translateX(-30px)',
-              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                color: '#E2E8F0',
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                padding: '6px 14px',
-                borderRadius: '100px',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                letterSpacing: '0.02em',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              <span style={{ width: '7px', height: '7px', backgroundColor: '#10B981', borderRadius: '50%', boxShadow: '0 0 8px #10B981' }} />
-              <span>SẴN SÀNG TIẾP NHẬN DỰ ÁN MỚI · Q3/2026</span>
-            </div>
-          </div>
-
-          {/* Headline — Split text reveal (line by line) */}
+        <div style={{ maxWidth: '580px', pointerEvents: 'auto' }}>
+          {/* Headline — Split text reveal */}
           <h1
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2.5rem, 5.8vw, 5.2rem)',
+              fontSize: 'clamp(2.35rem, 4.8vw, 4.4rem)',
               fontWeight: 800,
-              lineHeight: 1.02,
-              letterSpacing: '-0.04em',
+              lineHeight: 1.04,
+              letterSpacing: '-0.03em',
               textTransform: 'uppercase',
               color: '#FFFFFF',
               marginBottom: '1.5rem',
@@ -96,50 +65,60 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
             <span className="split-line">
               <span
                 className={`split-line-inner${isInView ? ' is-visible' : ''}`}
-                style={{ transitionDelay: '0.15s' }}
+                style={{ transitionDelay: '0.12s' }}
               >
-                KIẾN TẠO SẢN PHẨM SỐ
+                THIẾT KẾ WEB &amp;
               </span>
             </span>
             <span className="split-line">
               <span
                 className={`split-line-inner${isInView ? ' is-visible' : ''}`}
-                style={{ transitionDelay: '0.28s' }}
+                style={{ transitionDelay: '0.24s' }}
               >
-                & TRẢI NGHIỆM ĐẲNG CẤP.
+                SẢN PHẨM SỐ MANG
+              </span>
+            </span>
+            <span className="split-line">
+              <span
+                className={`split-line-inner${isInView ? ' is-visible' : ''}`}
+                style={{ transitionDelay: '0.36s', color: 'var(--color-accent)' }}
+              >
+                DẤU ẤN RIÊNG.
               </span>
             </span>
           </h1>
 
-          {/* Description — Blur dissolve */}
+          {/* Description */}
           <p
             style={{
-              fontSize: 'clamp(1rem, 1.35vw, 1.15rem)',
+              fontSize: 'clamp(1rem, 1.3vw, 1.12rem)',
               lineHeight: 1.65,
               color: '#94A3B8',
               fontWeight: 400,
-              maxWidth: '580px',
+              maxWidth: '500px',
               marginBottom: '2.25rem',
               opacity: isInView ? 1 : 0,
               filter: isInView ? 'blur(0px)' : 'blur(8px)',
               transform: isInView ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, filter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
+              transition:
+                'opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s',
             }}
           >
-            Studio thiết kế UI/UX độc bản, phát triển web app hiệu năng cao và 3D tương tác dành cho các thương hiệu và nhà sáng lập mong muốn tạo dấu ấn khác biệt.
+            Xưởng thiết kế UI/UX và lập trình web tại TP.HCM. Chúng tôi làm việc trực tiếp cùng
+            bạn để tạo ra những trải nghiệm số rõ ràng, mượt mà và mang bản sắc riêng của thương hiệu.
           </p>
 
-          {/* CTAs — Spring scale entrance */}
+          {/* CTAs */}
           <div
             style={{
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
               gap: '1rem',
-              marginBottom: '2rem',
               opacity: isInView ? 1 : 0,
-              transform: isInView ? 'scale(1) translateY(0)' : 'scale(0.85) translateY(15px)',
-              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.55s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s',
+              transform: isInView ? 'scale(1) translateY(0)' : 'scale(0.9) translateY(15px)',
+              transition:
+                'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.52s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.52s',
             }}
           >
             <motion.a
@@ -164,12 +143,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
               }}
               {...magnetic.handlers}
             >
-              <span>BẮT ĐẦU QUA ZALO</span>
+              <span>TRAO ĐỔI QUA ZALO</span>
               <ArrowUpRight size={16} />
             </motion.a>
 
             <button
-              onClick={() => { sound.playClick(); onExploreWork(); }}
+              onClick={() => {
+                sound.playClick();
+                onExploreWork();
+              }}
               className="btn-secondary interactive"
               style={{
                 padding: '13px 26px',
@@ -182,40 +164,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
               <span>KHÁM PHÁ DỰ ÁN</span>
               <ArrowDown size={15} color="#94A3B8" />
             </button>
-          </div>
-
-          {/* Inline Trust Badges — Stagger horizontal slide-in */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '1.25rem',
-              alignItems: 'center',
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.785rem',
-              color: '#94A3B8',
-            }}
-          >
-            {[
-              { icon: <Zap size={14} color="#60A5FA" />, text: 'Tốc độ tải 99+ Lighthouse' },
-              { icon: <ShieldCheck size={14} color="#60A5FA" />, text: 'Bảo hành 5 năm & trọn đời' },
-              { icon: <Smartphone size={14} color="#60A5FA" />, text: 'Responsive 100% Mobile' },
-            ].map((badge, idx) => (
-              <div
-                key={idx}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  opacity: isInView ? 1 : 0,
-                  transform: isInView ? 'translateX(0)' : 'translateX(-25px)',
-                  transition: `opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.7 + idx * 0.1}s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) ${0.7 + idx * 0.1}s`,
-                }}
-              >
-                {badge.icon}
-                <span>{badge.text}</span>
-              </div>
-            ))}
           </div>
         </div>
       </div>
@@ -237,12 +185,22 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--color-accent)', borderRadius: '50%', boxShadow: '0 0 8px var(--color-accent)' }} />
-            <span>THIẾT KẾ WEB × LẬP TRÌNH REACT / NEXT.JS × TỐI ƯU CHUYỂN ĐỔI</span>
+            <span
+              style={{
+                width: '6px',
+                height: '6px',
+                backgroundColor: 'var(--color-accent)',
+                borderRadius: '50%',
+              }}
+            />
+            <span>TP. HỒ CHÍ MINH · LÀM VIỆC TRỰC TIẾP 1–1 · BÀN GIAO 100% MÃ NGUỒN</span>
           </div>
 
           <button
-            onClick={() => { sound.playClick(); onExploreWork(); }}
+            onClick={() => {
+              sound.playClick();
+              onExploreWork();
+            }}
             className="interactive"
             style={{
               background: 'none',
