@@ -107,18 +107,6 @@ export const Contact: React.FC = () => {
             transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s',
           }}
         >
-          {/* Animated divider */}
-          <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              height: '1px',
-              backgroundColor: 'rgba(243, 243, 239, 0.12)',
-              width: isInView ? '100%' : '0%',
-              transition: 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s',
-            }}
-          />
 
           <motion.a
             ref={magnetic.ref as React.RefObject<HTMLAnchorElement>}
